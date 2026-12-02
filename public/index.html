@@ -539,8 +539,14 @@
       color: #a7f3d0;
     }
 
-    /* Map Iframe */
+    /* Map Iframe & Fullscreen Layout */
+    body.tab-map .wrap { max-width: 1600px; }
+    .map-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .mapwrap {
+      position: relative;
+      width: 100%;
+      height: var(--map-h, calc(100dvh - 240px));
+      min-height: 460px;
       border: 1px solid var(--line-strong);
       border-radius: 16px;
       overflow: hidden;
@@ -548,12 +554,35 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
     }
     .mapwrap iframe {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
-      height: calc(100dvh - 280px);
-      min-height: 460px;
+      height: 100%;
       border: 0;
     }
+    .mapwrap.is-fs {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+    .map-fs-exit {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 56;
+      display: none;
+      background: rgba(11, 14, 23, 0.92);
+      border: 1px solid var(--pk);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .mapwrap.is-fs .map-fs-exit { display: inline-flex; }
     .hint { font-size: 12.5px; color: var(--mut); margin: 6px 2px 0; line-height: 1.6; }
     .hint a, .db a { color: var(--sk); }
 
@@ -777,12 +806,17 @@
             <strong style="font-size:15px">🗺️ Leonida Interactive Map</strong>
             <div class="hint" style="margin:2px 0 0">เลือกปุ่มลัดมุมมองหรือกด <b>＋ Save View</b> เพื่อเก็บพิกัดจุดฟาร์ม/ของสะสมไว้เปิดดูซ้ำได้ทันที</div>
           </div>
-          <a id="mapOpen" class="pill" target="_blank" rel="noopener noreferrer">↗ Original Map</a>
+          <div class="map-actions">
+            <button class="pill" data-act="mapReload" title="Reload Map Frame">🔄 Reload</button>
+            <button class="pill pill-pk" data-act="mapFs" id="mapFsBtn" title="Toggle Fullscreen Map">⛶ Fullscreen</button>
+            <a id="mapOpen" class="pill" target="_blank" rel="noopener noreferrer">↗ Original Map</a>
+          </div>
         </div>
         <div class="chips" id="mapChips"></div>
       </div>
-      <div class="mapwrap">
-        <iframe id="mapFrame" title="Leonida Interactive Map (Open GTA 6 Map)" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      <div class="mapwrap" id="mapWrap">
+        <button class="pill map-fs-exit" data-act="mapFs" aria-label="Exit Fullscreen">✕ Exit Fullscreen</button>
+        <iframe id="mapFrame" title="Leonida Interactive Map (Open GTA 6 Map)" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
       </div>
       <p class="hint">
         ข้อมูลแผนที่โดยโปรเจกต์ชุมชน fbritoferreira/gta6 (ไม่ใช่แผนที่ทางการของ Rockstar) — ระบบ found-tracker ในแผนที่แยกจากเช็กลิสต์ของแอปนี้
@@ -4120,6 +4154,14 @@
   $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
 
   let stickyRaf = 0;
+  function syncMapHeight() {
+    const mw = $('#mapWrap');
+    if (!mw || st.tab !== 'map' || mw.classList.contains('is-fs')) return;
+    const rect = mw.getBoundingClientRect();
+    const bottomPad = window.innerWidth < 860 ? 88 : 26;
+    const avail = Math.floor(window.innerHeight - rect.top - bottomPad);
+    mw.style.setProperty('--map-h', Math.max(460, avail) + 'px');
+  }
   function syncStickyOffsets() {
     const topH = $('#topBar')?.offsetHeight || 58;
     document.documentElement.style.setProperty('--top', topH + 'px');
@@ -4130,12 +4172,14 @@
         grp.style.setProperty('--pin-h', Math.max(0, pin.offsetHeight - 1) + 'px');
       }
     });
+    syncMapHeight();
   }
   const scheduleStickySync = () => {
     cancelAnimationFrame(stickyRaf);
     stickyRaf = requestAnimationFrame(syncStickyOffsets);
   };
   addEventListener('resize', scheduleStickySync);
+  addEventListener('orientationchange', scheduleStickySync);
   if (document.fonts?.ready) document.fonts.ready.then(scheduleStickySync);
 
   /* ---------- Renderers ---------- */
@@ -4323,7 +4367,25 @@
     }).join('');
   }
 
-  const mapUrl = v => MAP_URL + (v ? '?view=' + encodeURIComponent(v) : '');
+  const isCoordView = s => /^-?[\d.]+(\/-?[\d.]+){2}$/.test(s);
+  const mapUrl = v => {
+    if (!v) return MAP_URL;
+    if (isCoordView(v)) return MAP_URL + '?view=' + encodeURIComponent(v);
+    return MAP_URL + (v.startsWith('?') ? v : '?' + v);
+  };
+  let mapLoadRaf = 0;
+  function loadMapFrame(url, force = false) {
+    const fr = $('#mapFrame');
+    if (!fr) return;
+    cancelAnimationFrame(mapLoadRaf);
+    mapLoadRaf = requestAnimationFrame(() => {
+      syncMapHeight();
+      if (force || fr.dataset.u !== url) {
+        fr.dataset.u = url;
+        fr.src = url;
+      }
+    });
+  }
   function renderMap() {
     const all = [...PRESETS, ...bms];
     $('#mapChips').innerHTML = all.map((b, i) =>
@@ -4334,12 +4396,8 @@
     ).join('') + '<button class="chip" data-act="mvadd">＋ Save View</button>';
 
     const u = mapUrl(st.mv);
-    const fr = $('#mapFrame');
-    if (fr.dataset.u !== u) {
-      fr.dataset.u = u;
-      fr.src = u;
-    }
     $('#mapOpen').href = u;
+    loadMapFrame(u);
   }
 
   function renderProgress() {
@@ -4360,6 +4418,8 @@
   }
 
   function renderAll() {
+    document.body.classList.toggle('tab-map', st.tab === 'map');
+    if (st.tab !== 'map') setMapFullscreen(false);
     $$('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)));
     ['missions', 'collection', 'map'].forEach(t => { $('#p-' + t).hidden = t !== st.tab; });
     renderProgress();
@@ -4449,11 +4509,34 @@
 
   function parseView(txt) {
     txt = String(txt || '').trim();
-    let v = txt;
-    try { v = new URL(txt).searchParams.get('view') || ''; } catch {}
-    v = decodeURIComponent(v);
-    return /^-?[\d.]+(\/-?[\d.]+){2}$/.test(v) ? v : null;
+    if (!txt) return null;
+    try {
+      const u = new URL(txt);
+      const sp = new URLSearchParams();
+      const kinds = u.searchParams.get('kinds');
+      const view = u.searchParams.get('view');
+      if (kinds && /^[\w,.-]{1,400}$/.test(kinds)) sp.set('kinds', kinds);
+      if (view && isCoordView(view)) sp.set('view', view);
+      if (sp.toString()) return sp.toString();
+      return null;
+    } catch {
+      const dec = decodeURIComponent(txt);
+      return isCoordView(dec) ? dec : null;
+    }
   }
+
+  function setMapFullscreen(on) {
+    const mw = $('#mapWrap');
+    const btn = $('#mapFsBtn');
+    if (!mw) return;
+    mw.classList.toggle('is-fs', !!on);
+    document.body.style.overflow = on ? 'hidden' : '';
+    if (btn) btn.textContent = on ? '✕ Exit Full' : '⛶ Fullscreen';
+    if (!on) scheduleStickySync();
+  }
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#mapWrap')?.classList.contains('is-fs')) setMapFullscreen(false);
+  });
 
   function parseFbConfig(rawText) {
     const cleaned = rawText.replace(/(^|[^:])\/\/.*$/gm, '$1').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -4716,12 +4799,23 @@
       }
     },
 
+    mapFs() {
+      const mw = $('#mapWrap');
+      if (!mw) return;
+      setMapFullscreen(!mw.classList.contains('is-fs'));
+    },
+
+    mapReload() {
+      loadMapFrame(mapUrl(st.mv), true);
+      toast('รีโหลดแผนที่แล้ว');
+    },
+
     mvadd() {
       openDlg('＋ Save Map View', `
         <label for="bmN">Bookmark Name</label>
-        <input id="bmN" maxlength="30" placeholder="เช่น Gold Gun Vice City, Hamlet Pier" />
-        <label for="bmU">Map URL (?view=...) หรือพิกัด zoom/x/y</label>
-        <input id="bmU" placeholder="https://fbritoferreira.github.io/gta6/?view=3.76/411.3/715.0" />
+        <input id="bmN" maxlength="30" placeholder="เช่น Gold Gun Vice City, Hunting Only" />
+        <label for="bmU">Map URL (รองรับทั้ง ?kinds=...&amp;view=...) หรือพิกัด zoom/x/y</label>
+        <input id="bmU" placeholder="https://fbritoferreira.github.io/gta6/?kinds=...&view=0.18/493.5/351.8" />
         <button class="btn pr" data-act="bmSave">Save Bookmark</button>
       `);
     },
@@ -4730,7 +4824,7 @@
       const n = $('#bmN').value.trim();
       const v = parseView($('#bmU').value);
       if (!n || v === null) {
-        toast('กรุณาใส่ชื่อ และลิงก์ที่มี view=zoom/x/y', 'error');
+        toast('กรุณาใส่ชื่อ และลิงก์แผนที่ที่มี view=... หรือ kinds=...', 'error');
         return;
       }
       bms = uniqBy([...bms, { n, v }], b => `${b.n}|${b.v}`);
