@@ -1,0 +1,4917 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI Tracker" />
+  <title>GTA VI Tracker — Missions · Collection · Map</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --bg-soft: #111626;
+      --card: rgba(20, 26, 42, 0.90);
+      --card-solid: #141a2a;
+      --line: rgba(148, 163, 184, 0.18);
+      --line-strong: rgba(148, 163, 184, 0.28);
+      --tx: #f1f5f9;
+      --mut: #94a3b8;
+      --pk: #ff5ca8;
+      --co: #ff9a76;
+      --sk: #38bdf8;
+      --gr: #34d399;
+      --am: #fbbf24;
+      --rd: #fb7185;
+      --top: calc(58px + env(safe-area-inset-top));
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    /* Ensure HTML hidden attribute always wins over display:grid / flex classes */
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 92, 168, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.09), transparent 36%),
+        var(--bg);
+      color: var(--tx);
+      font: 14.5px/1.55 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif;
+      min-height: 100vh;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--sk); outline-offset: 2px; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f1422; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--pk); }
+
+    .hide-sm { display: none; }
+
+    /* Top Sticky Navbar */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--top);
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(11, 14, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-grad {
+      background: linear-gradient(90deg, #ff5ca8 0%, #ff9a76 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-sub {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 92, 168, 0.10);
+      border: 1px solid rgba(255, 92, 168, 0.28);
+      color: #ff9ec9;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .pill, .icon-btn, .chip, .btn {
+      border: 1px solid var(--line);
+      background: rgba(20, 26, 42, 0.92);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: border-color .15s, background .15s, transform .12s;
+    }
+    .pill:hover, .icon-btn:hover, .chip:hover, .btn:hover {
+      border-color: var(--line-strong);
+      background: #1c243a;
+    }
+    .pill-pk {
+      background: linear-gradient(135deg, #db2777, #ec4899);
+      border-color: #f472b6;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+    }
+    .pill-pk:hover { background: linear-gradient(135deg, #be185d, #db2777); border-color: #f9a8d4; }
+    .icon-btn { width: 38px; padding: 0; font-size: 18px; }
+
+    #dot { width: 8px; height: 8px; border-radius: 50%; background: var(--am); flex-shrink: 0; }
+    #dot.ok { background: var(--gr); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    #dot.err { background: var(--rd); }
+    #dot.busy { background: var(--sk); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: .3; } }
+
+    /* Container & Glass Cards */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 12px 0; display: grid; gap: 14px; }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Hero Card */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 92, 168, 0.12);
+      border: 1px solid rgba(255, 92, 168, 0.32);
+      color: #ff85bc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .hero-title {
+      margin: 6px 0 4px;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--mut);
+      max-width: 680px;
+    }
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .exp-btn {
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: .15s;
+    }
+    .exp-gr { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #6ee7b7; }
+    .exp-gr:hover { background: rgba(16, 185, 129, 0.28); }
+    .exp-sk { background: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .exp-sk:hover { background: rgba(14, 165, 233, 0.28); }
+    .exp-pk { background: rgba(236, 72, 153, 0.16); border-color: rgba(244, 114, 182, 0.4); color: #f9a8d4; }
+    .exp-pk:hover { background: rgba(236, 72, 153, 0.28); }
+
+    /* Main Tabs: Bottom Bar on Mobile, Top Cards on Desktop */
+    .tabs {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(11, 14, 23, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+    }
+    .tabs button {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 14px;
+      padding: 6px 6px;
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut);
+      min-height: 50px;
+      transition: .15s;
+    }
+    .tabs b { font-size: 18px; line-height: 1.1; }
+    .tabs small { font-size: 11px; display: flex; align-items: center; gap: 5px; }
+    .tab-stat {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .tabs [data-tab="missions"][aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(219, 39, 119, 0.32), rgba(236, 72, 153, 0.18));
+      border-color: rgba(255, 92, 168, 0.65);
+      color: #fff;
+    }
+    .tabs [data-tab="collection"][aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.32), rgba(52, 211, 153, 0.18));
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #fff;
+    }
+    .tabs [data-tab="map"][aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(56, 189, 248, 0.18));
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #fff;
+    }
+
+    /* Progress Section */
+    .prog-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .prog-main { flex: 1; min-width: 220px; }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .prog-meta strong { color: var(--pk); font-weight: 700; }
+    .bar { height: 10px; border-radius: 999px; background: #1b2338; overflow: hidden; }
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #ff5ca8 0%, #ff9a76 50%, #38bdf8 100%);
+      transition: width .3s ease;
+    }
+    .prog-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    /* Filters Card */
+    .tools { display: grid; gap: 10px; }
+    .filter-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .tools input[type="search"], .tools select, .db input, .db textarea {
+      width: 100%;
+      background: #0d1322;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      min-height: 40px;
+      font-size: 13.5px;
+    }
+    .tools input[type="search"]:focus, .tools select:focus { border-color: var(--pk); outline: none; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { font-size: 12px; padding: 5px 11px; min-height: 34px; }
+    .chip[aria-pressed="true"], .chip.act {
+      background: linear-gradient(135deg, rgba(219, 39, 119, 0.35), rgba(236, 72, 153, 0.2));
+      border-color: var(--pk);
+      color: #ffe0ef;
+    }
+    .chip button { background: none; border: 0; padding: 0; color: inherit; font-weight: inherit; }
+
+    /* Sticky Pinned Chapter Header (Missions & Collection) */
+    .ch-group {
+      display: grid;
+      gap: 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .ch-pin {
+      position: sticky;
+      top: var(--top);
+      z-index: 20;
+      padding: 11px 14px;
+      border-radius: 15px 15px 0 0;
+      border-left: 4px solid var(--c);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(90deg, var(--c-bg) 0%, rgba(15, 23, 42, 0.96) 72%),
+        #0f1526;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ch-pin-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .ch-badge {
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--c);
+      border: 1px solid var(--c);
+    }
+    .ch-title { font-weight: 800; font-size: 14.5px; color: #fff; }
+    .ch-area { font-size: 12px; color: #cbd5e1; opacity: .88; }
+    .ch-stat {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(11, 14, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--c);
+      white-space: nowrap;
+    }
+
+    /* Desktop Mission Table with Vertical Column Dividers */
+    .table-wrap { display: none; }
+    .mission-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      text-align: left;
+      font-size: 13px;
+    }
+    .mission-table th {
+      background: #11182b;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line-strong);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .mission-table td {
+      padding: 10px 10px;
+      vertical-align: top;
+      word-wrap: break-word;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .mission-table th:last-child, .mission-table td:last-child { border-right: none; }
+    .mission-table tr:last-child td { border-bottom: none; }
+    .mission-table tbody tr { transition: background .12s; }
+    .mission-table tbody tr:hover { background: rgba(51, 65, 85, 0.30); }
+    .mission-table tbody tr.row-ponr { background: rgba(244, 63, 94, 0.14); box-shadow: inset 3px 0 0 var(--rd); }
+    .mission-table tbody tr.row-ponr:hover { background: rgba(244, 63, 94, 0.22); }
+    .mission-table tbody tr.row-warn { background: rgba(245, 158, 11, 0.11); box-shadow: inset 3px 0 0 var(--am); }
+    .mission-table tbody tr.row-warn:hover { background: rgba(245, 158, 11, 0.19); }
+    .mission-table tbody tr.row-unlock { background: rgba(16, 185, 129, 0.11); box-shadow: inset 3px 0 0 var(--gr); }
+    .mission-table tbody tr.row-unlock:hover { background: rgba(16, 185, 129, 0.19); }
+    .mission-table tbody tr.is-done { opacity: 0.56; }
+    .mission-table tbody tr.is-done .story-name { text-decoration: line-through; color: var(--mut); }
+
+    /* Compact Color Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 11.5px;
+      color: var(--mut);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .sw-rd { background: rgba(244, 63, 94, 0.35); border-left: 3px solid var(--rd); }
+    .sw-am { background: rgba(245, 158, 11, 0.32); border-left: 3px solid var(--am); }
+    .sw-gr { background: rgba(16, 185, 129, 0.32); border-left: 3px solid var(--gr); }
+
+    /* Custom Checkbox */
+    .chk {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 1px auto 0;
+      border: 2px solid #64748b;
+      border-radius: 7px;
+      background: rgba(11, 14, 23, 0.7);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: .12s;
+    }
+    .chk:checked { background: var(--pk); border-color: var(--pk); }
+    .chk:checked::after { content: "✓"; color: #fff; font-size: 13px; font-weight: 800; }
+
+    /* Tags / Badges */
+    .tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-style: normal;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      line-height: 1.3;
+    }
+    .tg-pk { background: rgba(236, 72, 153, 0.15); border-color: rgba(244, 114, 182, 0.4); color: #f9a8d4; }
+    .tg-am { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #fcd34d; }
+    .tg-rd { background: rgba(244, 63, 94, 0.22); border-color: rgba(251, 113, 133, 0.5); color: #fda4af; }
+    .tg-sk { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+    .tg-gr { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+
+    /* Mobile Mission Cards */
+    .mob-cards { display: grid; }
+    .m-card {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer;
+    }
+    .m-card:last-child { border-bottom: none; }
+    .m-card.row-ponr { background: rgba(244, 63, 94, 0.14); box-shadow: inset 3px 0 0 var(--rd); }
+    .m-card.row-warn { background: rgba(245, 158, 11, 0.11); box-shadow: inset 3px 0 0 var(--am); }
+    .m-card.row-unlock { background: rgba(16, 185, 129, 0.11); box-shadow: inset 3px 0 0 var(--gr); }
+    .m-card.is-done { opacity: 0.58; }
+    .m-card.is-done .story-name { text-decoration: line-through; color: var(--mut); }
+    .m-card-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+    .story-name { font-weight: 700; color: #fff; }
+    .map-label { font-weight: 600; color: #ff77b7; }
+    .map-label.auto { color: var(--mut); font-style: italic; font-weight: 500; }
+
+    /* Collection Grid inside each Sticky Chapter Group */
+    .col-summary-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .col-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+    .col-card {
+      background: rgba(15, 22, 38, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color .15s, background .15s;
+    }
+    .col-card.is-excl { border-color: rgba(251, 113, 133, 0.42); }
+    .col-card.is-owned { background: rgba(6, 78, 59, 0.22); border-color: rgba(52, 211, 153, 0.45); }
+    .col-card.is-owned .col-name { text-decoration: line-through; color: #6ee7b7; }
+    .col-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .col-name { font-weight: 700; font-size: 14px; color: #fff; margin: 2px 0; }
+    .col-meta { font-size: 12px; color: var(--mut); }
+    .col-note { font-size: 12.5px; color: #cbd5e1; }
+    .col-toggle {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #1b243b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .15s;
+    }
+    .col-toggle:hover { background: #db2777; border-color: #f472b6; color: #fff; }
+    .col-card.is-owned .col-toggle {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    /* Map Iframe */
+    .mapwrap {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0a1626;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .mapwrap iframe {
+      display: block;
+      width: 100%;
+      height: calc(100dvh - 280px);
+      min-height: 460px;
+      border: 0;
+    }
+    .hint { font-size: 12.5px; color: var(--mut); margin: 6px 2px 0; line-height: 1.6; }
+    .hint a, .db a { color: var(--sk); }
+
+    .chapters-stack { display: grid; gap: 14px; }
+    .empty { text-align: center; color: var(--mut); padding: 42px 16px; }
+
+    /* Native Dialog Modal */
+    dialog {
+      width: min(580px, 94vw);
+      max-height: 90dvh;
+      background: #121827;
+      color: var(--tx);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); }
+    .dh {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+    }
+    .dh h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .dh button { background: none; border: 0; font-size: 20px; color: var(--mut); }
+    .db { padding: 15px 16px; display: grid; gap: 10px; }
+    .db .btn { border-radius: 12px; width: 100%; padding: 9px 14px; }
+    .btn.pr { background: linear-gradient(135deg, #db2777, #ec4899); border-color: #f472b6; color: #fff; font-weight: 700; }
+    .btn.sk { background: rgba(14, 165, 233, 0.2); border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; }
+    .btn.dg { color: var(--rd); border-color: rgba(251, 113, 133, 0.35); }
+    .db pre { overflow: auto; background: #080b13; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 11px; margin: 0; }
+    .db label { font-size: 12.5px; color: #cbd5e1; font-weight: 600; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Toast */
+    #toasts {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      z-index: 60;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--sk);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 440px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .toast.error { border-color: var(--rd); color: #fecdd3; }
+    .toast.success { border-color: var(--gr); color: #a7f3d0; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .hide-sm { display: inline; }
+      .brand-sub { display: inline-flex; }
+      .col-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 860px) {
+      body { padding-bottom: 32px; }
+      .tabs {
+        position: static;
+        max-width: 1240px;
+        margin: 12px auto 0;
+        padding: 0 12px;
+        background: none;
+        border: 0;
+        backdrop-filter: none;
+        gap: 10px;
+      }
+      .tabs button {
+        grid-auto-flow: column;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-color: var(--line);
+        background: var(--card);
+        font-size: 13.5px;
+      }
+      .tabs b { font-size: 18px; }
+      .tabs small { font-size: 13px; gap: 8px; }
+      .filter-grid { grid-template-columns: 2fr 1fr; }
+      .table-wrap { display: block; }
+      .mob-cards { display: none; }
+      .col-grid { grid-template-columns: repeat(3, 1fr); }
+      #toasts { left: auto; right: 18px; bottom: 20px; justify-items: end; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sync & Quick Menu Bar -->
+  <header class="top" id="topBar">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="brand-grad">GTA VI</span> Tracker
+        <span class="brand-sub">LEONIDA &amp; VICE CITY</span>
+      </div>
+      <div class="top-actions">
+        <button class="pill" data-act="update" title="Data Export &amp; Import">🔄 <span class="hide-sm">Data / Export</span></button>
+        <button class="pill pill-pk" data-act="sync" aria-label="Sync Settings"><i id="dot"></i><span id="syncTxt">Sync ID</span></button>
+        <button class="icon-btn" data-act="menu" aria-label="Menu">⋯</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation Tabs -->
+  <nav class="tabs" role="tablist" aria-label="Main Navigation">
+    <button role="tab" data-tab="missions" aria-selected="true"><b>📜</b><small>Missions <span class="tab-stat" id="nM"></span></small></button>
+    <button role="tab" data-tab="collection" aria-selected="false"><b>🎒</b><small>Collection <span class="tab-stat" id="nC"></span></small></button>
+    <button role="tab" data-tab="map" aria-selected="false"><b>🗺️</b><small>Map <span class="tab-stat">Leonida</span></small></button>
+  </nav>
+
+  <main class="wrap">
+    <noscript>ต้องเปิด JavaScript เพื่อใช้งานแอปนี้</noscript>
+
+    <!-- Hero Summary & Progress Card -->
+    <section class="glass" id="heroCard">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badge">● LEONIDA &amp; VICE CITY COMPANION (CH.1 – CH.5)</div>
+          <h1 class="hero-title">GTA VI <span class="brand-grad">Mission, Collection &amp; Map Guide</span></h1>
+          <p class="hero-desc">เทียบชื่อภารกิจจริง vs ป้ายบนแผนที่ พร้อมจุดเตือน <strong>Point of No Return</strong> ภารกิจรอง/ของสะสมที่พลาดได้ และแผนที่ Leonida</p>
+        </div>
+        <div class="export-row">
+          <button class="exp-btn exp-gr" data-act="xlsx">📊 Excel</button>
+          <button class="exp-btn exp-sk" data-act="img" data-fmt="png">🖼️ PNG</button>
+          <button class="exp-btn exp-pk" data-act="img" data-fmt="jpeg">📷 JPEG</button>
+        </div>
+      </div>
+
+      <div class="prog-box">
+        <div class="prog-main">
+          <div class="prog-meta">
+            <span id="pTitle">Missions Progress</span>
+            <strong id="pLabel">0 / 0 (0%)</strong>
+          </div>
+          <div class="bar"><i id="pBar"></i></div>
+        </div>
+        <div class="prog-btns">
+          <button class="pill" data-act="help">💡 Guide</button>
+          <button class="pill" data-act="reset">↺ Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: MISSIONS -->
+    <section id="p-missions" role="tabpanel" class="chapters-stack">
+      <div class="glass tools">
+        <div class="filter-grid">
+          <input type="search" data-f="q" placeholder="🔍 ค้นหาชื่อภารกิจจริง, ป้ายบนแผนที่ (เช่น Meet Brian), ตัวละคร, หมายเหตุ…" aria-label="Search Missions" />
+          <select data-f="char" aria-label="Character Filter">
+            <option value="ALL">👥 Character: All</option>
+            <option value="Jason">👱‍♂️ Jason</option>
+            <option value="Lucia">👩 Lucia</option>
+          </select>
+        </div>
+        <div class="chips" id="mCh"></div>
+        <div class="chips">
+          <button class="chip" data-f="type" data-v="ALL" aria-pressed="true">All</button>
+          <button class="chip" data-f="type" data-v="MAIN">🎬 Main</button>
+          <button class="chip" data-f="type" data-v="SIDE">🎭 Side</button>
+          <button class="chip" data-f="excl" data-t="1">🚨 Missable</button>
+          <button class="chip" data-f="hide" data-t="1">👁️ Hide Done</button>
+        </div>
+        <div class="legend" aria-label="Row color legend">
+          <span class="legend-item"><i class="sw sw-rd"></i> <b>PONR</b> จุดไม่ย้อนกลับของบท</span>
+          <span class="legend-item"><i class="sw sw-am"></i> <b>Caution / Missable</b> จุดระวัง-พลาดได้</span>
+          <span class="legend-item"><i class="sw sw-gr"></i> <b>Unlock / Heist</b> ปลดล็อกระบบหรือปล้นใหญ่</span>
+        </div>
+      </div>
+
+      <div id="mList" class="chapters-stack"></div>
+    </section>
+
+    <!-- TAB 2: COLLECTION CHECKLIST -->
+    <section id="p-collection" role="tabpanel" class="chapters-stack" hidden>
+      <div class="glass tools">
+        <div class="hero-top">
+          <div>
+            <strong style="font-size:15px">🎒 Collection Checklist</strong>
+            <div class="hint" style="margin:2px 0 0">เช็กของที่มีแล้ว / ยังขาด (Weapons, Vehicles, Outfits, Collectibles) พร้อม Pin หัวข้อบทติดขอบจอด้านบน</div>
+          </div>
+          <div class="col-summary-row" id="colSummary"></div>
+        </div>
+        <input type="search" data-f="cq" placeholder="🔍 ค้นหาชื่อปืน, รถ, ชุด, จุดเก็บของสะสม…" aria-label="Search Collection" />
+        <div class="chips" id="cCh"></div>
+        <div class="chips">
+          <button class="chip" data-f="cCat" data-v="ALL" aria-pressed="true">All</button>
+          <button class="chip" data-f="cCat" data-v="ปืน">🔫 Weapons</button>
+          <button class="chip" data-f="cCat" data-v="รถ">🚗 Vehicles</button>
+          <button class="chip" data-f="cCat" data-v="เสื้อผ้า">👕 Outfits</button>
+          <button class="chip" data-f="cCat" data-v="ของสะสม">💎 Collectibles</button>
+          <button class="chip" data-f="cMiss" data-t="1">❌ Missing</button>
+          <button class="chip" data-f="cExcl" data-t="1">🚨 Missable</button>
+        </div>
+      </div>
+
+      <div id="cList" class="chapters-stack"></div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE MAP -->
+    <section id="p-map" role="tabpanel" class="chapters-stack" hidden>
+      <div class="glass tools">
+        <div class="hero-top">
+          <div>
+            <strong style="font-size:15px">🗺️ Leonida Interactive Map</strong>
+            <div class="hint" style="margin:2px 0 0">เลือกปุ่มลัดมุมมองหรือกด <b>＋ Save View</b> เพื่อเก็บพิกัดจุดฟาร์ม/ของสะสมไว้เปิดดูซ้ำได้ทันที</div>
+          </div>
+          <a id="mapOpen" class="pill" target="_blank" rel="noopener noreferrer">↗ Original Map</a>
+        </div>
+        <div class="chips" id="mapChips"></div>
+      </div>
+      <div class="mapwrap">
+        <iframe id="mapFrame" title="Leonida Interactive Map (Open GTA 6 Map)" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="hint">
+        ข้อมูลแผนที่โดยโปรเจกต์ชุมชน fbritoferreira/gta6 (ไม่ใช่แผนที่ทางการของ Rockstar) — ระบบ found-tracker ในแผนที่แยกจากเช็กลิสต์ของแอปนี้
+      </p>
+    </section>
+  </main>
+
+  <dialog id="dlg"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script>
+  'use strict';
+
+  const CHAPTER_META = {
+    "Ch.1": { title: "Prologue & Chapter 1: Just Like Paradise", area: "Leonida Keys / Key Lento", c: "#ff5ca8", cBg: "rgba(255, 92, 168, 0.30)" },
+    "Ch.2": { title: "Chapter 2: Paradise Lost", area: "Port Gellhorn / Starlet Motel", c: "#ff7a7a", cBg: "rgba(255, 122, 122, 0.28)" },
+    "Ch.3": { title: "Chapter 3: Tits, Ass, Drug Money", area: "Vice City (Dre'Quan · Boobie · Raul)", c: "#ff9a76", cBg: "rgba(255, 154, 118, 0.28)" },
+    "Ch.4": { title: "Chapter 4: Vice City, Baby", area: "Ocean Beach / Y Hotel", c: "#a78bfa", cBg: "rgba(167, 139, 250, 0.28)" },
+    "Ch.5": { title: "Chapter 5: Top of the World, Ma", area: "Tequesta Retreat Penthouse", c: "#38bdf8", cBg: "rgba(56, 189, 248, 0.30)" },
+    "Side": { title: "Side Missions & Strangers", area: "Optional / Strangers & Freaks across Leonida", c: "#fbbf24", cBg: "rgba(251, 191, 36, 0.25)" },
+    "World": { title: "Free-Roam & 100% Collections", area: "Open World: Card Sets (480), Ahol Art (112), WAiNK (108), Stunts & Weapons", c: "#34d399", cBg: "rgba(52, 211, 153, 0.25)" }
+  };
+
+  const BASE_MISSIONS = [
+  {
+    "num": "01",
+    "id": "c1_01",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Prologue",
+    "map": "(Auto-start)",
+    "char": "Lucia",
+    "giver": "Hamlet Correctional",
+    "note": "บทนำ (Prologue)",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "02",
+    "id": "c1_02",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Gone Fishing",
+    "map": "(Auto-start)",
+    "char": "Jason",
+    "giver": "Brian Heder",
+    "note": "ต่อจาก Prologue ทันที",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "03",
+    "id": "c1_03",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Gear Up",
+    "map": "Pick Up Another Gun",
+    "char": "Jason",
+    "giver": "Brian (Chuck's Tackle & Shot)",
+    "note": "ซื้อปืนยาว",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "04",
+    "id": "c1_05",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Lab Fees",
+    "map": "Collect Brian's Rent",
+    "char": "Jason",
+    "giver": "Brian (Moonstone Boutique)",
+    "note": "เก็บค่าเช่าให้ Brian",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "05",
+    "id": "c1_04",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Just a Scratch",
+    "map": "Fix Your Car",
+    "char": "Jason",
+    "giver": "Joey (Joey's Mod Shop)",
+    "note": "ซ่อมและทำสีรถ Ganado",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "06",
+    "id": "c1_06",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Unwanted Attention",
+    "map": "Go See Cal",
+    "char": "Jason",
+    "giver": "Cal (ลานยึดรถ)",
+    "note": "ชื่อป้ายไม่ตรงกับคนสั่งงาน (Brian สั่ง)",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "07",
+    "id": "c1_07",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Pipework",
+    "map": "Meet Brian / Collect Mandy's Rent",
+    "char": "Jason",
+    "giver": "Brian / Mandy",
+    "note": "ต้องทำ 4 ภารกิจก่อนหน้าครบก่อน (ปลดล็อกเควสต์ Shirley)",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "08",
+    "id": "c1_08",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Hey Arnold!",
+    "map": "Meet Brian",
+    "char": "Jason",
+    "giver": "Brian (บาร์ริมสระ Key Lento)",
+    "note": "ตามล่าตัว Arnold (มีตัวเลือกฆ่า/ไว้ชีวิต)",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "09",
+    "id": "c1_09",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Island Dreams",
+    "map": "Work for Kenton",
+    "char": "Jason",
+    "giver": "Kenton (Key Lento)",
+    "note": "เปิดระบบดำน้ำหาสมบัติ",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "10",
+    "id": "c1_10",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Feng Shui",
+    "map": "Meet Cal",
+    "char": "Jason",
+    "giver": "Cal",
+    "note": "เตรียมบ้านรอรับ Lucia",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "11",
+    "id": "c1_11",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Coming Home",
+    "map": "Pick Up Lucia",
+    "char": "Jason",
+    "giver": "Lucia (Hamlet Correctional)",
+    "note": "ระวัง: ภารกิจเสริมช่วงเตรียมรับ Lucia (เช่น Flowers/Groceries/Necklace) จะหายไปเมื่อเริ่มอันนี้",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "12",
+    "id": "c1_12",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Clean Up After Donnie",
+    "map": "Find Donnie's Package",
+    "char": "Jason",
+    "giver": "Donnie (จุดตกปลา Hamlet)",
+    "note": "ปลดล็อกจุดขายยาของ Donnie",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "13",
+    "id": "c1_13",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Buck Me",
+    "map": "Set Up Bank Account",
+    "char": "Jason",
+    "giver": "Lucia",
+    "note": "เปิดระบบบัญชี BuckMe",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "14",
+    "id": "c1_14",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Down to Earth",
+    "map": "Meet Brian",
+    "char": "Jason",
+    "giver": "Brian (Brian's Marina)",
+    "note": "ขับเครื่องบินน้ำส่งของ",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "15",
+    "id": "c1_14b",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Deposit Cash Into BuckMe",
+    "map": "Deposit Cash Into BuckMe",
+    "char": "Jason",
+    "giver": "ระบบการเงิน / BuckMe",
+    "note": "นำเงินสดเข้าบัญชีธนาคาร BuckMe",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "16",
+    "id": "c1_14c",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Save for the Future",
+    "map": "Save for the Future",
+    "char": "Jason",
+    "giver": "Jason / Lucia",
+    "note": "ภารกิจเก็บออมเงินช่วงต้น Ch.1",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "17",
+    "id": "c1_15",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Day Release",
+    "map": "Meet Mattia & Kat",
+    "char": "Jason & Lucia",
+    "giver": "Mattia Tauro & Kat (Rusty Anchor)",
+    "note": "ปาร์ตี้บนเรือยอชต์และคลับ Nine1Nine",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "18",
+    "id": "c1_16",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Clear Skies",
+    "map": "Join Donnie On A Job",
+    "char": "Jason",
+    "giver": "Brian / Donnie (Southwind)",
+    "note": "ระวัง: หลังจบภารกิจนี้จะขายยาให้ Donnie ไม่ได้อีก",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "19",
+    "id": "c1_17",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Building a Life",
+    "map": "(Auto-start)",
+    "char": "Jason",
+    "giver": "Lucia (บ้าน Jason)",
+    "note": "ต่อจาก Clear Skies ทันที",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "20",
+    "id": "c1_18",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Swamped",
+    "map": "Meet Brian",
+    "char": "Jason",
+    "giver": "Brian (ท่าเรือ)",
+    "note": "ช่วย Lori จากแก๊ง Kingfishers (หลังจบปลดล็อก Ring the Bell!)",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "21",
+    "id": "c1_19",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Don Gone",
+    "map": "Head to Donnie's Trailer",
+    "char": "Jason",
+    "giver": "รถบ้านของ Donnie",
+    "note": "จัดฉากการหายตัวไปของ Donnie",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "22",
+    "id": "c1_19b",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Donnie's Lost Drugs",
+    "map": "Donnie's Lost Drugs",
+    "char": "Jason",
+    "giver": "จุดซ่อนของ Donnie",
+    "note": "เก็บของที่ตกค้างของ Donnie ก่อนจบ Ch.1",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "23",
+    "id": "c1_20",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Recalibration",
+    "map": "Talk to Lucia",
+    "char": "Jason",
+    "giver": "Lucia (บ้าน Jason)",
+    "note": "คุยปรับความเข้าใจกับ Lucia",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "24",
+    "id": "c1_21",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Tourist Trap",
+    "map": "Take Up Mattia's Offer",
+    "char": "Jason & Lucia",
+    "giver": "Mattia & Kat",
+    "note": "POINT OF NO RETURN ของ Ch.1 (ล็อกยาว 3 ภารกิจรวด เสียบ้านและเงินสดทั้งหมด)",
+    "status": "ponr",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "25",
+    "id": "c1_22",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Home Sweet Home",
+    "map": "(Auto-start)",
+    "char": "Lucia",
+    "giver": "หนีตำรวจกลับบ้าน",
+    "note": "ต่อจาก Tourist Trap ทันที",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "26",
+    "id": "c1_23",
+    "ch": "Ch.1",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Discharge Time",
+    "map": "(Auto-start)",
+    "char": "Lucia",
+    "giver": "Vice City Hospital",
+    "note": "ต่อจาก Home Sweet Home ทันที และจบ Chapter 1",
+    "status": "normal",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "154",
+    "id": "c1_s154",
+    "ch": "Ch.1",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Catch a Bigger Fish",
+    "map": "Cal Hampton (Side)",
+    "char": "Jason",
+    "giver": "Cal Hampton",
+    "note": "พนันตกปลากับ Cal (stoplight parrotfish > 2 lbs) — ควรทำใน Ch.1",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "155",
+    "id": "c1_s155",
+    "ch": "Ch.1",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Meditate with Lucia",
+    "map": "Balcony Meditation (บ้าน Jason)",
+    "char": "Jason & Lucia",
+    "giver": "Lucia Caminos",
+    "note": "นั่งสมาธิกับ Lucia ที่ระเบียงบ้าน Jason — พลาดได้หากผ่าน Ch.1",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "156",
+    "id": "c1_s156",
+    "ch": "Ch.1",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Ring the Bell!",
+    "map": "Meet Cal at Rusty Anchor",
+    "char": "Jason",
+    "giver": "Cal Hampton",
+    "note": "โผล่หลัง Swamped เมื่อ Cal ส่งข้อความชวนดื่มที่ Rusty Anchor — พลาดได้หากเริ่ม Tourist Trap",
+    "status": "warn",
+    "chFull": "Chapter 1: Just Like Paradise"
+  },
+  {
+    "num": "27",
+    "id": "c2_01",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "What's in the Bag?",
+    "map": "(Auto-start)",
+    "char": "Lucia",
+    "giver": "Starlet Motel",
+    "note": "เปิด Chapter 2 ตรวจของในกระเป๋า",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "28",
+    "id": "c2_04",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Ambulance Chaser",
+    "map": "Move the Ambulance",
+    "char": "Lucia",
+    "giver": "รถพยาบาลที่ขโมยมา",
+    "note": "นำรถพยาบาลไปทิ้งเก็บกวาดหลักฐาน",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "29",
+    "id": "c2_02",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Take Care of Jason",
+    "map": "Play Nurse",
+    "char": "Lucia",
+    "giver": "Jason (Starlet Motel)",
+    "note": "ภารกิจต่อเนื่อง ต้องแวะกลับมาเช็กอาการ Jason เรื่อยๆ",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "30",
+    "id": "c2_03",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Overnight Charges",
+    "map": "See Linda, The Manager",
+    "char": "Lucia",
+    "giver": "Linda (เคาน์เตอร์ Starlet Motel)",
+    "note": "จ่ายค่าห้องพัก",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "31",
+    "id": "c2_05",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Just Moved In",
+    "map": "Buy Supplies",
+    "char": "Lucia",
+    "giver": "ร้านสะดวกซื้อ Alpha ใกล้โมเทล",
+    "note": "ซื้อของใช้ดูแล Jason",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "32",
+    "id": "c2_06",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Girls' Trip",
+    "map": "Find Painkillers",
+    "char": "Lucia",
+    "giver": "เพื่อนใหม่ระหว่างหายาแก้ปวด",
+    "note": "หาแหล่งยาแก้ปวดให้ Jason",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "33",
+    "id": "c2_07",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Moses",
+    "map": "Take A Vehicle to Moses",
+    "char": "Lucia",
+    "giver": "Moses (อู่รถ Port Gellhorn)",
+    "note": "ปลดล็อกระบบขโมยรถขายให้ Moses",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "34",
+    "id": "c2_07b",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "New Look",
+    "map": "New Look",
+    "char": "Lucia",
+    "giver": "Port Gellhorn",
+    "note": "เปลี่ยนลุค/แต่งตัวช่วง Chapter 2",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "35",
+    "id": "c2_07c",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "How Do I Look?",
+    "map": "How Do I Look?",
+    "char": "Lucia",
+    "giver": "Starlet Motel",
+    "note": "ต่อจาก New Look",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "36",
+    "id": "c2_07d",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Painkiller Supplier",
+    "map": "Find Painkillers",
+    "char": "Lucia",
+    "giver": "Port Gellhorn",
+    "note": "ตามหาแหล่งยาแก้ปวดให้ Jason",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "37",
+    "id": "c2_08",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Daily Driver",
+    "map": "Steal the Crawler for Moses",
+    "char": "Lucia",
+    "giver": "Moses",
+    "note": "ขโมยรถตามใบสั่ง",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "38",
+    "id": "c2_08b",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Behind on Payments",
+    "map": "Behind on Payments",
+    "char": "Lucia",
+    "giver": "Linda / Starlet Motel",
+    "note": "จัดการเรื่องค่าเช่าค้างชำระ",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "39",
+    "id": "c2_09",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Slam Dunk",
+    "map": "Find Painkillers",
+    "char": "Lucia",
+    "giver": "Dunk",
+    "note": "ร่วมมือกับ Dunk",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "40",
+    "id": "c2_10",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Breakfast Run",
+    "map": "Check on Jason",
+    "char": "Jason & Lucia",
+    "giver": "Jason (ที่โมเทล)",
+    "note": "ออกไปกินวาฟเฟิลด้วยกัน",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "41",
+    "id": "c2_11",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Coffee Break",
+    "map": "(Auto-start)",
+    "char": "Jason & Lucia",
+    "giver": "ครัวของ Starlet Motel",
+    "note": "ปลดล็อกการสลับตัวละคร Jason/Lucia อิสระ (กดขวา D-Pad ค้าง)",
+    "status": "unlock",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "42",
+    "id": "c2_11b",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Prepare for Vice City",
+    "map": "Prepare for Vice City",
+    "char": "Jason & Lucia",
+    "giver": "Starlet Motel",
+    "note": "เตรียมเงินและแผนเดินทางสู่ Vice City",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "43",
+    "id": "c2_12",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Afternoon Delight",
+    "map": "(จุดนัดพบ)",
+    "char": "Jason & Lucia",
+    "giver": "คลับเปลื้องผ้า",
+    "note": "ภารกิจคู่",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "44",
+    "id": "c2_13",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Checking Out",
+    "map": "(ประตูห้องน้ำ Starlet Motel)",
+    "char": "Jason & Lucia",
+    "giver": "Jason & Lucia (ต้องมี $15,000)",
+    "note": "POINT OF NO RETURN ของ Ch.2 (จบแล้วเสียห้องพัก Starlet Motel ถาวร)",
+    "status": "ponr",
+    "chFull": "Chapter 2: Paradise Lost"
+  },
+  {
+    "num": "45",
+    "id": "c3_01",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Welcome to Vice City",
+    "map": "(เริ่มต่อจาก Ch.2)",
+    "char": "Jason & Lucia",
+    "giver": "Dre'Quan Priest",
+    "note": "เดินทางเข้าสู่ Vice City",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "46",
+    "id": "c3_02",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Dealer's Choice",
+    "map": "Go See Dre'Quan",
+    "char": "Jason",
+    "giver": "Dre'Quan Priest",
+    "note": "ส่งของให้ Dre'Quan",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "47",
+    "id": "c3_12",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Meet the Heders",
+    "map": "Meet Brian & Lori",
+    "char": "Jason & Lucia",
+    "giver": "Brian & Lori (ถุงเสื้อผ้าในห้องนอน)",
+    "note": "ได้เครื่องตัดเหล็ก (Cut-off Tool)",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "48",
+    "id": "c3_05",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Dubious Provenance",
+    "map": "Visit the Antique Store",
+    "char": "Jason & Lucia",
+    "giver": "ร้านขายของเก่า (Halifax)",
+    "note": "ระวัง: ควรทำก่อนเข้าช่วง Heist Planning เพื่อไม่ให้พลาดสายเควสต์ต่อเนื่องของ Halifax",
+    "status": "warn",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "49",
+    "id": "c3_03",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Mami Knows Best",
+    "map": "Catch Up With Mia",
+    "char": "Lucia",
+    "giver": "Mia Caminos (Peacock Bay)",
+    "note": "ภารกิจฝั่งครอบครัว Lucia",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "50",
+    "id": "c3_04",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "South Leonida Real Estate",
+    "map": "Meet Mia",
+    "char": "Lucia",
+    "giver": "Mia Caminos",
+    "note": "ต่อจาก Mami Knows Best",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "51",
+    "id": "c3_06",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Tyrone",
+    "map": "Speak with Tyrone",
+    "char": "Jason",
+    "giver": "Tyrone (อพาร์ตเมนต์ Tyrone)",
+    "note": "รับงานจากลูกน้อง Boobie",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "52",
+    "id": "c3_07",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Here, Kitty Kitty",
+    "map": "(จุดนัดพบ Tyrone)",
+    "char": "Jason",
+    "giver": "Tyrone",
+    "note": "ค้นหาตัว Charles",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "53",
+    "id": "c3_07b",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Send Money to Lorena",
+    "map": "Send Money to Lorena",
+    "char": "Lucia",
+    "giver": "Lorena / แอป BuckMe",
+    "note": "โอนเงินให้ Lorena",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "54",
+    "id": "c3_07c",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Encrypted Hard Drive",
+    "map": "Encrypted Hard Drive",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "จัดการข้อมูลฮาร์ดไดรฟ์เข้ารหัส",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "55",
+    "id": "c3_11",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Car Service",
+    "map": "Steal the Car for Raul",
+    "char": "Lucia",
+    "giver": "Raul Bautista (Port VC)",
+    "note": "ขโมยรถให้ Raul",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "56",
+    "id": "c3_11b",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Send More Money to Lorena",
+    "map": "Send More Money to Lorena",
+    "char": "Lucia",
+    "giver": "Lorena / แอป BuckMe",
+    "note": "โอนเงินให้ Lorena รอบสอง",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "57",
+    "id": "c3_09",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Top Billing",
+    "map": "Watch the Real Dimez",
+    "char": "Jason & Lucia",
+    "giver": "Dre'Quan (Jack of Hearts)",
+    "note": "ดูโชว์ของวง Real Dimez",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "58",
+    "id": "c3_08",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Boobie Time",
+    "map": "Talk to Boobie",
+    "char": "Jason",
+    "giver": "Boobie Ike (Jack of Hearts)",
+    "note": "ปลดล็อกร้านรับซื้อของโจรของ Yasmani",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "59",
+    "id": "c3_10",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "First Impressions",
+    "map": "Meet Raul",
+    "char": "Jason & Lucia",
+    "giver": "Raul Bautista (Ocean Beach)",
+    "note": "เริ่มสายภารกิจปล้นธนาคารใหญ่",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "60",
+    "id": "c3_10b",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Caught Slipping",
+    "map": "Caught Slipping",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเนื้อเรื่องช่วงกลาง Ch.3",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "61",
+    "id": "c3_13",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Crosstown Traffic",
+    "map": "Meet Raul (Lucia) / Meet Karim (Jason)",
+    "char": "Jason & Lucia",
+    "giver": "Raul (Courtyard) / Karim (La Perle)",
+    "note": "ชื่อป้ายบนแผนที่เปลี่ยนตามตัวละครที่บังคับ",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "62",
+    "id": "c3_14",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Credit Check",
+    "map": "Meet Raul's Crew",
+    "char": "Jason & Lucia",
+    "giver": "Raul (ฐานทัพ Raul)",
+    "note": "ปลดล็อก Dye Pack Jammer",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "63",
+    "id": "c3_15",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Steal the Zorrusso for Randy",
+    "map": "Steal the Zorrusso for Randy",
+    "char": "Jason & Lucia",
+    "giver": "Randy (Ocean Beach)",
+    "note": "ขโมยรถซูเปอร์คาร์ Zorrusso (Clonin' Keys, Makin' Gs)",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "64",
+    "id": "c3_15b",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Raul's Next Job",
+    "map": "Raul's Next Job",
+    "char": "Jason & Lucia",
+    "giver": "Raul Bautista",
+    "note": "รับงานเตรียมปล้นธนาคารจาก Raul",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "65",
+    "id": "c3_17",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Sinfrontera National Bank",
+    "map": "Scope Out Sinfrontera Bank",
+    "char": "Jason & Lucia",
+    "giver": "Raul Bautista",
+    "note": "Heist Prep: สำรวจธนาคาร Sinfrontera",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "66",
+    "id": "c3_17b",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Security Expert",
+    "map": "Meet Nicole",
+    "char": "Jason & Lucia",
+    "giver": "Nicole",
+    "note": "Heist Prep: ดึงตัวผู้เชี่ยวชาญระบบรักษาความปลอดภัย",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "67",
+    "id": "c3_17_plan",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Heist Planning",
+    "map": "Heist Planning",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "วางแผนปล้นธนาคาร Sinfrontera",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "68",
+    "id": "c3_16",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Ride or Die",
+    "map": "Meet Dre'Quan",
+    "char": "Jason",
+    "giver": "Dre'Quan Priest",
+    "note": "ช่วยงาน Dre'Quan",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "69",
+    "id": "c3_17c",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Company Property",
+    "map": "Steal Security Gear",
+    "char": "Jason & Lucia",
+    "giver": "Brian / Raul",
+    "note": "Heist Prep: ขโมยอุปกรณ์ปล้น",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "70",
+    "id": "c3_17e",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "The Missing Link",
+    "map": "Meet Andrea",
+    "char": "Jason & Lucia",
+    "giver": "Andrea",
+    "note": "Heist Prep: เตรียมเส้นทางหลบหนี",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "71",
+    "id": "c3_17d",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Safe Word",
+    "map": "Get Vault Codes",
+    "char": "Jason & Lucia",
+    "giver": "Andrea / Raul",
+    "note": "Heist Prep: หารหัสเปิดตู้เซฟ",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "72",
+    "id": "c3_17_cooties",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Cooties",
+    "map": "Cooties",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจช่วงเตรียมปล้น Ch.3",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "73",
+    "id": "c3_17_bricked",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Bricked Up",
+    "map": "Bricked Up",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจช่วงเตรียมปล้น Ch.3",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "74",
+    "id": "c3_17f",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Hidden Charges",
+    "map": "Plant Explosives",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "Heist Prep: ติดตั้งระเบิดเปิดทาง",
+    "status": "normal",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "75",
+    "id": "c3_18",
+    "ch": "Ch.3",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "The Cartel Heist",
+    "map": "Start the Heist / Wait for Raul",
+    "char": "Jason & Lucia",
+    "giver": "Raul Bautista",
+    "note": "ภารกิจปล้นใหญ่ปิดท้าย Chapter 3",
+    "status": "unlock",
+    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+  },
+  {
+    "num": "76",
+    "id": "c4_01",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Ocean Beach",
+    "map": "(เปิดบท Ch.4)",
+    "char": "Jason & Lucia",
+    "giver": "Valentina (Y Hotel)",
+    "note": "ย้ายเข้าโรงแรม Y Hotel",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "77",
+    "id": "c4_01b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Another Life",
+    "map": "(ต่อจาก Ocean Beach)",
+    "char": "Jason & Lucia",
+    "giver": "Y Hotel",
+    "note": "เริ่มต้นชีวิตหรูใน Ocean Beach",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "78",
+    "id": "c4_01c",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Pool Day",
+    "map": "(Y Hotel Pool)",
+    "char": "Jason & Lucia",
+    "giver": "Y Hotel",
+    "note": "พักผ่อนริมสระ Y Hotel (เจอกับ Eddie Acosta ที่บาร์สระ)",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "79",
+    "id": "c4_02",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Company Cars",
+    "map": "Speak to Santino",
+    "char": "Jason & Lucia",
+    "giver": "Santino (ล็อบบี้ Y Hotel)",
+    "note": "ได้เลือกรถหรูฟรี 2 คัน",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "80",
+    "id": "c4_03",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Lawyer Up",
+    "map": "Meet Abe Gonzalez",
+    "char": "Jason & Lucia",
+    "giver": "Abraham Gonzalez",
+    "note": "พบทนายความ Abe Gonzalez",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "81",
+    "id": "c4_03b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "It's a Date!",
+    "map": "It's a Date!",
+    "char": "Jason & Lucia",
+    "giver": "Jason & Lucia",
+    "note": "ภารกิจออกเดตของ Jason & Lucia",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "82",
+    "id": "c4_04",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Party Hard",
+    "map": "(สนามบิน / คฤหาสน์ Andrés)",
+    "char": "Jason & Lucia",
+    "giver": "Valentina / Andrés de Leon",
+    "note": "ทำงานบอดี้การ์ด",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "83",
+    "id": "c4_05",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Heavy Lifting",
+    "map": "(ตามรถขนเงิน / ส่งไดรฟ์ให้ Raul)",
+    "char": "Jason & Lucia",
+    "giver": "Raul",
+    "note": "ระวัง: จบภารกิจนี้ Jason กับ Lucia จะแยกกันอยู่ชั่วคราว",
+    "status": "warn",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "84",
+    "id": "c4_05b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Pay Abe's Fee (Ch.4)",
+    "map": "Pay Abe's Fee (BuckMe)",
+    "char": "Jason & Lucia",
+    "giver": "แอป BuckMe ($75,000)",
+    "note": "โอนเงินค่าทนายรอบแรก $75,000 ผ่าน BuckMe",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "85",
+    "id": "c4_06",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Photo/Shoot",
+    "map": "Meet Dre'Quan",
+    "char": "Jason & Lucia",
+    "giver": "Dre'Quan Priest",
+    "note": "ช่วยโปรโมตวง Real Dimez",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "86",
+    "id": "c4_07",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Making Gainz",
+    "map": "Work Out",
+    "char": "Lucia",
+    "giver": "Kordell (Ajax Gym)",
+    "note": "ตีสนิทแก๊งนักกล้ามที่ Ajax Gym",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "87",
+    "id": "c4_07b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Blood Sweat and Gear",
+    "map": "Work Out",
+    "char": "Lucia",
+    "giver": "Kordell (Ajax Gym)",
+    "note": "สายภารกิจ Ajax Gym ต่อจาก Making Gainz",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "88",
+    "id": "c4_06b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Watch It",
+    "map": "Meet Dre'Quan",
+    "char": "Jason",
+    "giver": "Dre'Quan Priest",
+    "note": "ช่วยงานโปรโมตให้ Dre'Quan",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "89",
+    "id": "c4_08b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Call Nate",
+    "map": "Call Nate",
+    "char": "Jason & Lucia",
+    "giver": "โทรศัพท์หา Nate",
+    "note": "ติดต่อ Nate เพื่อเปิดภารกิจต่อ",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "90",
+    "id": "c4_08",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Cash Injections",
+    "map": "Meet Nate",
+    "char": "Jason & Lucia",
+    "giver": "Nate",
+    "note": "สร้างความสัมพันธ์กับ Nate",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "91",
+    "id": "c4_07c",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Amateur Hour",
+    "map": "Work Out",
+    "char": "Lucia",
+    "giver": "Kordell (Ajax Gym)",
+    "note": "ภารกิจสาย Ajax Gym ช่วง Ch.4",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "92",
+    "id": "c4_09",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Dirty Work",
+    "map": "Deal With Raina",
+    "char": "Jason & Lucia",
+    "giver": "Andrea",
+    "note": "จัดการเรื่อง Raina",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "93",
+    "id": "c4_08c",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Nate Will Be in Touch",
+    "map": "Nate Will Be in Touch",
+    "char": "Jason & Lucia",
+    "giver": "Nate",
+    "note": "รอการติดต่อกลับจาก Nate",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "94",
+    "id": "c4_09b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Too Much Baggage",
+    "map": "Scope Out the Airport",
+    "char": "Jason & Lucia",
+    "giver": "Andrea (ประตูทิศเหนือสนามบิน)",
+    "note": "แฝงตัวสำรวจสนามบิน VCIA",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "95",
+    "id": "c4_10",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Adventures in Babysitting",
+    "map": "(คฤหาสน์ Andrés)",
+    "char": "Jason & Lucia",
+    "giver": "Andrés de Leon",
+    "note": "งานคุ้มกันรอบสอง",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "96",
+    "id": "c4_10b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Rafa",
+    "map": "Rafa",
+    "char": "Jason & Lucia",
+    "giver": "ตระกูล Navarro / Rafa",
+    "note": "ภารกิจที่เกี่ยวข้องกับตัวละคร Rafa",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "97",
+    "id": "c4_11",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Fresh Evidence",
+    "map": "Meet Dre'Quan",
+    "char": "Jason & Lucia",
+    "giver": "Dre'Quan (Jack of Hearts)",
+    "note": "บุกคฤหาสน์ Dante",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "98",
+    "id": "c4_12",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Power Play",
+    "map": "(ห้องวางแผน Kordell)",
+    "char": "Jason & Lucia",
+    "giver": "Kordell",
+    "note": "วางแผนปฏิบัติการช่วยตัวประกัน",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "99",
+    "id": "c4_12b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Child's Play",
+    "map": "(ตึก Megamundo)",
+    "char": "Jason & Lucia",
+    "giver": "Kordell / ตระกูล Navarro",
+    "note": "ช่วยตัวประกัน Rafa",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "100",
+    "id": "c4_13",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Headliners",
+    "map": "(คลับ VYB)",
+    "char": "Jason & Lucia",
+    "giver": "Dre'Quan",
+    "note": "งานเปิดตัววง Real Dimez",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "101",
+    "id": "c4_14",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Close Surveillance",
+    "map": "Surveil VCIA Airport",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "Airport Heist Prep (1/4): สอดแนมสนามบิน",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "102",
+    "id": "c4_14b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Delivery Method",
+    "map": "Secure Transport Vehicle",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "Airport Heist Prep (2/4): จัดหารถขนส่งเข้าสนามบิน",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "103",
+    "id": "c4_14c",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Team Building",
+    "map": "Recruit Airport Crew",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "Airport Heist Prep (3/4): รวมทีมปฏิบัติการ",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "104",
+    "id": "c4_14d",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Fully Catered",
+    "map": "Prep Catering Disguise",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "Airport Heist Prep (4/4): เตรียมชุดปลอมตัวพนักงานจัดเลี้ยง",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "105",
+    "id": "c4_14e",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Heist Plans in Place",
+    "map": "Heist Plans in Place",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "สรุปแผนปล้นสนามบินก่อนเริ่มปฏิบัติการ",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "106",
+    "id": "c4_15",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "VCIA Takedown",
+    "map": "(เริ่มปล้นสนามบิน)",
+    "char": "Jason & Lucia",
+    "giver": "Raul & ทีมงาน",
+    "note": "ปล้นใหญ่ประจำ Chapter 4",
+    "status": "unlock",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "107",
+    "id": "c4_15b",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Tie Up Loose Ends",
+    "map": "Tie Up Loose Ends",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "เก็บกวาดเรื่องค้างคาหลังปล้นสนามบิน",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "108",
+    "id": "c4_15c",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Call Valentina Back",
+    "map": "Call Valentina Back",
+    "char": "Jason & Lucia",
+    "giver": "Valentina",
+    "note": "โทรกลับหา Valentina ก่อนจุดตัด Ch.4",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "109",
+    "id": "c4_16",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Sunset",
+    "map": "(Ocean Beach Marina)",
+    "char": "Jason & Lucia",
+    "giver": "Raul Bautista",
+    "note": "POINT OF NO RETURN ของ Ch.4 (เริ่มแล้วเข้าสู่ช่วงหนีตายทันที)",
+    "status": "ponr",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "110",
+    "id": "c4_17",
+    "ch": "Ch.4",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Starting From Zero",
+    "map": "(Auto-start)",
+    "char": "Jason & Lucia",
+    "giver": "หนีตำรวจและไปเอาของคืน",
+    "note": "จบ Chapter 4",
+    "status": "normal",
+    "chFull": "Chapter 4: Vice City, Baby"
+  },
+  {
+    "num": "111",
+    "id": "c5_01",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Bird in the Hand",
+    "map": "Meet Giorgio",
+    "char": "Jason & Lucia",
+    "giver": "Giorgio Gallo (Tequesta Retreat)",
+    "note": "ขโมยเฮลิคอปเตอร์ทหาร",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "112",
+    "id": "c5_02",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Taking Liberties",
+    "map": "(Auto-start ในเพนต์เฮาส์)",
+    "char": "Jason & Lucia",
+    "giver": "Giorgio Gallo (โซนสปา)",
+    "note": "รับงานทำลายเรือขนส่งของ",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "113",
+    "id": "c5_03",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "VC Baby",
+    "map": "Meet Vinny",
+    "char": "Jason & Lucia",
+    "giver": "Vinny",
+    "note": "ภารกิจเตรียมการ 1/2 ของบทสุดท้าย",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "114",
+    "id": "c5_03b",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Doggie Bag",
+    "map": "Meet Vinny (จุดนัดพบ)",
+    "char": "Jason & Lucia",
+    "giver": "Vinny",
+    "note": "ภารกิจเตรียมการ 2/2 ของบทสุดท้าย",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "115",
+    "id": "c5_04",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Operation Savage Glory",
+    "map": "(Auto-start ที่เพนต์เฮาส์)",
+    "char": "Jason & Lucia",
+    "giver": "Vinny",
+    "note": "บุกถล่มเรือขนส่งสินค้า",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "116",
+    "id": "c5_05",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Honest Abe",
+    "map": "Negotiate a Deal with Abe",
+    "char": "Jason & Lucia",
+    "giver": "Abe Gonzalez (สนง.กฎหมาย Lucretia)",
+    "note": "เจรจาเรื่องคดีความ",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "117",
+    "id": "c5_05b",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Unfinished Business",
+    "map": "Unfinished Business",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "สะสางเรื่องค้างคาก่อนเข้าสู่ช่วงจบเกม",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "118",
+    "id": "c5_06",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "Pay Abe's Fee",
+    "map": "(โอนเงินผ่านมือถือ)",
+    "char": "Jason & Lucia",
+    "giver": "แอป BuckMe ($150,000)",
+    "note": "โอนเงิน $150,000 ผ่าน BuckMe",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "119",
+    "id": "c5_07",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "EXCLUSIVE",
+    "story": "Protective Custody",
+    "map": "Speak with Abe",
+    "char": "Jason & Lucia",
+    "giver": "Abe Gonzalez",
+    "note": "POINT OF NO RETURN ของทั้งเกม (มีป้ายถามยืนยัน เริ่มแล้วเล่นยาวจนจบเกม)",
+    "status": "ponr",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "120",
+    "id": "c5_08",
+    "ch": "Ch.5",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "story": "The End of the Road",
+    "map": "(Auto-start)",
+    "char": "Jason & Lucia",
+    "giver": "บทสรุปสุดท้าย",
+    "note": "จบเนื้อเรื่องหลัก",
+    "status": "normal",
+    "chFull": "Chapter 5: Top of the World, Ma"
+  },
+  {
+    "num": "121",
+    "id": "s_121",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Get Shirley's Rum",
+    "map": "Shirley (Key Lento)",
+    "char": "Jason",
+    "giver": "Shirley (บ้านข้าง Jason)",
+    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap: ซื้อเหล้ารัมที่ Three Sheets Liquor ให้เพื่อนบ้าน Shirley",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "122",
+    "id": "s_122",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Steal the Scooter",
+    "map": "Shirley (Key Lento)",
+    "char": "Jason",
+    "giver": "Shirley (ต่อจาก Get Shirley's Rum)",
+    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap: ขโมยสกู๊ตเตอร์ของ Peggy มาจอดในบ้าน Shirley",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "123",
+    "id": "s_123",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Pick Up Groceries",
+    "map": "Pick Up Groceries",
+    "char": "Jason",
+    "giver": "Ch.1 (เตรียมรับ Lucia)",
+    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อของกินเตรียมรับ Lucia ออกจากคุก",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "124",
+    "id": "s_124",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Buy Flowers",
+    "map": "Buy Flowers",
+    "char": "Jason",
+    "giver": "Ch.1 (เตรียมรับ Lucia)",
+    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อดอกไม้ต้อนรับ Lucia",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "125",
+    "id": "s_125",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Buy Lucia a Necklace",
+    "map": "Buy Lucia a Necklace",
+    "char": "Jason",
+    "giver": "Ch.1 (เตรียมรับ Lucia)",
+    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อสร้อยคอให้ Lucia",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "126",
+    "id": "s_126",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Get The Chop",
+    "map": "Get The Chop",
+    "char": "Jason",
+    "giver": "Ch.1 (เตรียมรับ Lucia)",
+    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ไปตัดผมเตรียมรับ Lucia",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "127",
+    "id": "s_127",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Get Lucia's Clothes",
+    "map": "Get Lucia's Clothes",
+    "char": "Jason",
+    "giver": "Ch.1 (เตรียมรับ Lucia)",
+    "note": "เฉพาะ Ch.1: เตรียมเสื้อผ้าให้ Lucia",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "128",
+    "id": "s_128",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Find the Lost Drugs",
+    "map": "Find the Lost Drugs",
+    "char": "Jason",
+    "giver": "Ch.1 (Key Lento)",
+    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap: ตามหายาที่หายไป",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "129",
+    "id": "s_129",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Clock Out",
+    "map": "Clock Out",
+    "char": "Jason",
+    "giver": "Ch.1 (Key Lento)",
+    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "130",
+    "id": "s_130",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Search for the Skunk Ape",
+    "map": "Kirk (Grassrivers / Rusty Anchor)",
+    "char": "Jason & Lucia",
+    "giver": "Kirk (Strangers & Freaks)",
+    "note": "ตามล่า Skunk Ape (Mr. Mangrove) เริ่มได้จากใบปลิวที่ Rusty Anchor หรือรถ Kirk ใน Grassrivers",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "131",
+    "id": "s_131",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Search for Tree Effigies",
+    "map": "Kirk (Grassrivers)",
+    "char": "Jason & Lucia",
+    "giver": "Kirk (Strangers & Freaks)",
+    "note": "ค้นหาหุ่นฟางบนต้นไม้ 3 จุดในเขต Grassrivers",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "132",
+    "id": "s_132",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Help Kirk Find Mr. Mangrove",
+    "map": "Kirk (Cottonmouth Lake)",
+    "char": "Jason & Lucia",
+    "giver": "Kirk (Strangers & Freaks)",
+    "note": "บทสรุปสายเควสต์ Skunk Ape (ปลดล็อกตั้งแต่ Ch.2 มีทางเลือกรับ $10,000)",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "133",
+    "id": "s_133",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Pick Up a Gun",
+    "map": "Pick Up a Gun",
+    "char": "Jason & Lucia",
+    "giver": "ร้านปืน / Leonida",
+    "note": "ภารกิจเสริมสายอาวุธ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "134",
+    "id": "s_134",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Check Out McKittrick Farm",
+    "map": "Kyle McKittrick (North Kelly County)",
+    "char": "Jason & Lucia",
+    "giver": "Kyle McKittrick (Strangers & Freaks)",
+    "note": "เยี่ยมฟาร์มสตรอว์เบอร์รีของ Kyle ทางใต้ของ Mount Kalaga",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "135",
+    "id": "s_135",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Collect Chemicals for Kyle",
+    "map": "Kyle McKittrick",
+    "char": "Jason & Lucia",
+    "giver": "Kyle McKittrick (Strangers & Freaks)",
+    "note": "หาสารเคมีให้ฟาร์มของ Kyle",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "136",
+    "id": "s_136",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Thrillbillies",
+    "map": "Billy (Thrillbilly Mud Club)",
+    "char": "Jason & Lucia",
+    "giver": "Billy (Northern Kelly County)",
+    "note": "ระวัง: ช่วง Ch.2–Ch.3 มีช่วงเวลาที่เควสต์ Thrillbillies ถูกปิดชั่วคราว/พลาดได้",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "137",
+    "id": "s_137",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Twist Wrist, Smash, Grab",
+    "map": "Twist Wrist, Smash, Grab",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมปล้นฉกชิง",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "138",
+    "id": "s_138",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Hit Avery Pawn",
+    "map": "Avery Pawn",
+    "char": "Jason & Lucia",
+    "giver": "Robbery Tip",
+    "note": "ปล้นร้านรับจำนำ Avery Pawn",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "139",
+    "id": "s_139",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Hit Kingpin Bowling",
+    "map": "Kingpin Bowling",
+    "char": "Jason & Lucia",
+    "giver": "Robbery Tip",
+    "note": "ปล้นลานโบว์ลิ่ง Kingpin Bowling",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "140",
+    "id": "s_140",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Impounded Vehicle",
+    "map": "Impound Lot",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ไปเอารถที่โดนยึดคืน",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "141",
+    "id": "s_141",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Veteran Hunted",
+    "map": "Veteran Hunted",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "142",
+    "id": "s_142",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Join a Street Race",
+    "map": "Street Race (Vice City)",
+    "char": "Jason & Lucia",
+    "giver": "Street Racing (ปลดล็อก Yago)",
+    "note": "ลงแข่ง Street Race ครั้งแรกใน Vice City เพื่อปลดล็อกสายเควสต์ Yago",
+    "status": "unlock",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "143",
+    "id": "s_143",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Get Your Wheels",
+    "map": "Get Your Wheels",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเสริมสายรถ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "144",
+    "id": "s_144",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Bumper to Bumper",
+    "map": "Bumper to Bumper",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเสริมสายแข่งรถ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "145",
+    "id": "s_145",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Buddy?",
+    "map": "Buddy?",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริม Strangers & Freaks",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "146",
+    "id": "s_146",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Yasmani's Jewelry Jobs",
+    "map": "Yasmani (ใกล้ Jack of Hearts)",
+    "char": "Jason",
+    "giver": "Yasmani",
+    "note": "งานปล้น/ขโมยเครื่องประดับให้ Yasmani (ปลดล็อกหลัง Boobie Time)",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "147",
+    "id": "s_147",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Race Against Yago",
+    "map": "Yago (Vice City)",
+    "char": "Jason & Lucia",
+    "giver": "Yago (Strangers & Freaks)",
+    "note": "ระวังพลาดได้ใน Ch.3: แข่งรถและโค้ชให้ Yago (สายเควสต์ได้รถฟรี)",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "148",
+    "id": "s_148",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Mall Rats",
+    "map": "Mall Rats",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเสริมในย่านห้างสรรพสินค้า",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "149",
+    "id": "s_149",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Brother to Brother",
+    "map": "Back Up Yago",
+    "char": "Jason & Lucia",
+    "giver": "Yago (Strangers & Freaks)",
+    "note": "ช่วยหนุนหลัง Yago ในสายเควสต์แข่งรถ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "150",
+    "id": "s_150",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Bad Driver!",
+    "map": "Bad Driver!",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเสริมสายขับรถ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "151",
+    "id": "s_151",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Attend Eddie Acosta's Party",
+    "map": "Heathcliff Heights Hotel",
+    "char": "Jason & Lucia",
+    "giver": "Eddie Acosta (เจอที่บาร์สระ Y Hotel)",
+    "note": "ไปงานปาร์ตี้ของ Eddie Acosta ที่ Heathcliff Heights (Strangers & Freaks)",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "152",
+    "id": "s_152",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "This Is a Free Call From…",
+    "map": "Phone Call Event",
+    "char": "Jason & Lucia",
+    "giver": "โทรศัพท์ปริศนา",
+    "note": "ภารกิจเสริมจากสายโทรศัพท์",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "153",
+    "id": "s_153",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "That's Where the Money Is…",
+    "map": "That's Where the Money Is…",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมสายเงิน/ปล้น",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "157",
+    "id": "s_157",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Steal Vehicles for Moses",
+    "map": "Moses (Port Gellhorn)",
+    "char": "Lucia",
+    "giver": "Moses",
+    "note": "ขโมยรถส่งให้ Moses ตามใบสั่ง (ปลดล็อกหลังภารกิจ Moses ใน Ch.2)",
+    "status": "unlock",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "158",
+    "id": "s_158",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Collect Moses' Gift",
+    "map": "Moses (Port Gellhorn)",
+    "char": "Lucia",
+    "giver": "Moses",
+    "note": "รับของรางวัลจาก Moses หลังส่งรถครบตามกำหนด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "159",
+    "id": "s_159",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Bret's Hunting Decks",
+    "map": "Bret Vogel (Killtelligence HQ)",
+    "char": "Jason & Lucia",
+    "giver": "Bret Vogel (Lummox County)",
+    "note": "เปิดระบบล่าสัตว์เต็มรูปแบบ (ทางตะวันตกของ Lake Tallaloko)",
+    "status": "unlock",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "160",
+    "id": "s_160",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "The Impaler",
+    "map": "The Impaler",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริม Strangers & Freaks",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "161",
+    "id": "s_161",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Hometown Heroes",
+    "map": "Hometown Heroes",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "162",
+    "id": "s_162",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Climbing the Cellerichain",
+    "map": "Andy (Bellville, South Leonard County)",
+    "char": "Lucia",
+    "giver": "Andy (Strangers & Freaks)",
+    "note": "สายเควสต์ Cellerica ของ Lucia (เริ่มใน Ch.3 หลังซื้อบ้านที่ Bellville)",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "163",
+    "id": "s_163",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Pay the Cellerica Fee",
+    "map": "Cellerica (Bellville)",
+    "char": "Lucia",
+    "giver": "Andy / Cellerica",
+    "note": "จ่ายค่าสมาชิกในสายเควสต์ Cellerica",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "164",
+    "id": "s_164",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Peach!",
+    "map": "Peach!",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "165",
+    "id": "s_165",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Read the Label",
+    "map": "Read the Label",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "166",
+    "id": "s_166",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Puff Puff Pass",
+    "map": "Puff Puff Pass",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "167",
+    "id": "s_167",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Yasmani's ATM Jobs",
+    "map": "Yasmani (Vice City)",
+    "char": "Jason",
+    "giver": "Yasmani",
+    "note": "งานปล้นตู้ ATM ให้ Yasmani",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "168",
+    "id": "s_168",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Yasmani's Payday Loans Jobs",
+    "map": "Yasmani (Vice City)",
+    "char": "Jason",
+    "giver": "Yasmani",
+    "note": "งานปล้นร้านสินเชื่อ Payday Loans ให้ Yasmani",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "169",
+    "id": "s_169",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Tail the Security Van",
+    "map": "Security Van",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "สะกดรอยรถขนเงิน/รถรักษาความปลอดภัย",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "170",
+    "id": "s_170",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Randy's Wish List",
+    "map": "Randy (Ocean Beach)",
+    "char": "Jason & Lucia",
+    "giver": "Randy",
+    "note": "ลิสต์ขโมยรถหรูส่งให้ Randy",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "171",
+    "id": "s_171",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Take Out Kitty Litter",
+    "map": "Take Out Kitty Litter",
+    "char": "Jason & Lucia",
+    "giver": "Vice City",
+    "note": "ภารกิจเสริมใน Vice City",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "172",
+    "id": "s_172",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Spin On This",
+    "map": "Spin On This",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมในโลกเปิด",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "173",
+    "id": "s_173",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Dunk's Robbery Tips",
+    "map": "Dunk",
+    "char": "Jason & Lucia",
+    "giver": "Dunk",
+    "note": "เบาะแสจุดปล้นจาก Dunk",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "174",
+    "id": "s_174",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "The Last Mile: Passing the Torch",
+    "map": "Pilot Pete (Airfields)",
+    "char": "Jason & Lucia",
+    "giver": "Pilot Pete (Strangers & Freaks)",
+    "note": "สายเควสต์ส่งของทางอากาศของ Pilot Pete",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "175",
+    "id": "s_175",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "The Last Mile: Backseat Pilot",
+    "map": "Pilot Pete (Airfields)",
+    "char": "Jason & Lucia",
+    "giver": "Pilot Pete (Strangers & Freaks)",
+    "note": "สายเควสต์ Pilot Pete ตอนที่ 2",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "176",
+    "id": "s_176",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Pete's Deliveries: Southpoint Airfield",
+    "map": "Southpoint Airfield",
+    "char": "Jason & Lucia",
+    "giver": "Pilot Pete",
+    "note": "งานส่งของทางอากาศที่สนามบิน Southpoint Airfield",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "177",
+    "id": "s_177",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Pete's Deliveries: Avery Allen & Co.",
+    "map": "Avery Allen & Co.",
+    "char": "Jason & Lucia",
+    "giver": "Pilot Pete",
+    "note": "งานส่งของทางอากาศที่ Avery Allen & Co.",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "178",
+    "id": "s_178",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Deliver Packages",
+    "map": "Deliver Packages",
+    "char": "Jason & Lucia",
+    "giver": "Leonida",
+    "note": "ภารกิจเสริมส่งพัสดุ",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "179",
+    "id": "s_179",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "ANYTIME",
+    "story": "Pick Up Shayna",
+    "map": "Pick Up Shayna",
+    "char": "Jason & Lucia",
+    "giver": "Shayna",
+    "note": "ภารกิจเสริมรับตัว Shayna",
+    "status": "normal",
+    "chFull": "Side Missions & Strangers"
+  }
+];
+
+  const BASE_COLLECTIONS = [
+  {
+    "id": "col_c1_w1",
+    "ch": "Ch.1",
+    "cat": "ปืน",
+    "name": "Donnie's H&L .38 Revolver",
+    "window": "EXCLUSIVE",
+    "loc": "Ch.1 — Donnie's Trailer / ช่วงเนื้อเรื่อง Ch.1",
+    "note": "เฉพาะ Ch.1: ปืนรีวอลเวอร์เฉพาะตัวของ Donnie ควรเก็บก่อนเริ่ม Tourist Trap"
+  },
+  {
+    "id": "col_c1_w2",
+    "ch": "Ch.1",
+    "cat": "ปืน",
+    "name": "Marabunta Grande Hobo (Sawed-Off Shotgun)",
+    "window": "ANYTIME",
+    "loc": "Hamlet Storage (ประตูหลังใกล้ Hamlet Pawn)",
+    "note": "Unique Weapon Variant: อยู่ในกล่องปืนที่เปิดไว้ ลายไม้เข้มทอง 'La Familia Primero'"
+  },
+  {
+    "id": "col_c1_w3",
+    "ch": "Ch.1",
+    "cat": "ปืน",
+    "name": "Swamp Bait Akulus (Heavy Revolver)",
+    "window": "ANYTIME",
+    "loc": "กระท่อมริมน้ำในบึงทางตะวันตกเฉียงใต้ของ Hamlet",
+    "note": "Unique Weapon Variant: ลำกล้องเหล็ก ด้ามเขียว/ดำ"
+  },
+  {
+    "id": "col_c1_w4",
+    "ch": "Ch.1",
+    "cat": "ปืน",
+    "name": "Smuggler Gorse 425 (Shotgun)",
+    "window": "ANYTIME",
+    "loc": "เรือเกยตื้นบนเกาะทางตะวันออกของ Mile Zero Air Station",
+    "note": "Unique Weapon Variant: หาเก็บได้ในโลกเปิดโซน Keys"
+  },
+  {
+    "id": "col_c1_02",
+    "ch": "Ch.1",
+    "cat": "รถ",
+    "name": "Jason's Ganado (Custom Upgrades)",
+    "window": "EXCLUSIVE",
+    "loc": "Joey's Mod Shop (Key Lento)",
+    "note": "เฉพาะ Ch.1: อัปเกรดรถคู่ใจของ Jason ก่อนเหตุการณ์ Tourist Trap"
+  },
+  {
+    "id": "col_c1_v2",
+    "ch": "Ch.1",
+    "cat": "รถ",
+    "name": "Jason's Dinka Enduro & Crest Kayak [Ultimate Edition]",
+    "window": "EXCLUSIVE",
+    "loc": "บ้าน Jason (Key Lento)",
+    "note": "เฉพาะ Ultimate Edition ช่วง Ch.1 ก่อนเสียบ้านใน Tourist Trap"
+  },
+  {
+    "id": "col_c1_o1",
+    "ch": "Ch.1",
+    "cat": "เสื้อผ้า",
+    "name": "Tomas Necklace / Lucia's Necklace",
+    "window": "EXCLUSIVE",
+    "loc": "เควสต์ Buy Lucia a Necklace (ก่อน Coming Home)",
+    "note": "Missable: สร้อยคอสำหรับ Lucia ต้องซื้อก่อนไปรับ Lucia ออกจากคุก"
+  },
+  {
+    "id": "col_c1_o2",
+    "ch": "Ch.1",
+    "cat": "เสื้อผ้า",
+    "name": "Sunglasses for Lucia (Yacht Couple)",
+    "window": "EXCLUSIVE",
+    "loc": "Ch.1 — โซน Keys / เรือยอชต์",
+    "note": "Missable: แว่นกันแดดเฉพาะช่วง Ch.1 ก่อน Tourist Trap"
+  },
+  {
+    "id": "col_c1_o3",
+    "ch": "Ch.1",
+    "cat": "เสื้อผ้า",
+    "name": "Donnie's Aviator",
+    "window": "EXCLUSIVE",
+    "loc": "Ch.1 — สายเนื้อเรื่อง Donnie",
+    "note": "Missable: แว่น Aviator ของ Donnie เก็บได้เฉพาะช่วง Ch.1"
+  },
+  {
+    "id": "col_c1_m1",
+    "ch": "Ch.1",
+    "cat": "ของสะสม",
+    "name": "Macizo Cigar Box (Mandy's House)",
+    "window": "EXCLUSIVE",
+    "loc": "บ้าน Mandy ระหว่างภารกิจ Pipework",
+    "note": "Missable: กล่องซิการ์ Macizo ในพื้นที่ภารกิจ Ch.1"
+  },
+  {
+    "id": "col_c1_m2",
+    "ch": "Ch.1",
+    "cat": "ของสะสม",
+    "name": "Lethal By Design & Body Copy Magazines",
+    "window": "EXCLUSIVE",
+    "loc": "พื้นที่ภารกิจเนื้อเรื่อง Ch.1",
+    "note": "Missable: นิตยสารภายในจุดเนื้อเรื่อง Ch.1 (เก็บก่อน Tourist Trap)"
+  },
+  {
+    "id": "col_c1_m3",
+    "ch": "Ch.1",
+    "cat": "ของสะสม",
+    "name": "Parrot Stash Behind Three Sheets Liquor",
+    "window": "EXCLUSIVE",
+    "loc": "ด้านหลังร้าน Three Sheets Liquor (Key Lento)",
+    "note": "เฉพาะ Ch.1: จุดซ่อนลับหลังร้านเหล้า (แวะเก็บตอนทำเควสต์ Shirley ได้)"
+  },
+  {
+    "id": "col_c1_04",
+    "ch": "Ch.1",
+    "cat": "ของสะสม",
+    "name": "Kenton's Treasures & Leonida Reef Dive Sites",
+    "window": "ANYTIME",
+    "loc": "จุดดำน้ำแนวปะการัง Leonida Keys",
+    "note": "ปลดล็อกหลังภารกิจ Island Dreams (สายเควสต์ Kenton)"
+  },
+  {
+    "id": "col_c2_w1",
+    "ch": "Ch.2",
+    "cat": "ปืน",
+    "name": "Shotgun on the Motel Bed",
+    "window": "EXCLUSIVE",
+    "loc": "ห้องพัก Starlet Motel (Port Gellhorn)",
+    "note": "Missable: เก็บก่อนจบภารกิจ Checking Out เพราะจะเสียห้องพักโมเทลถาวร"
+  },
+  {
+    "id": "col_c2_w2",
+    "ch": "Ch.2",
+    "cat": "ปืน",
+    "name": "Basher Gorse 425 (Shotgun)",
+    "window": "ANYTIME",
+    "loc": "Ammu-Nation: Pawn & Gun, Port Gellhorn",
+    "note": "Unique Weapon Variant: ซื้อได้จากร้านปืนใน Port Gellhorn"
+  },
+  {
+    "id": "col_c2_w3",
+    "ch": "Ch.2",
+    "cat": "ปืน",
+    "name": "Scrapper VF5C (SMG)",
+    "window": "ANYTIME",
+    "loc": "Illegal Op: La Cascara Motel (Port Gellhorn)",
+    "note": "Unique Weapon Variant: ดรอปจากภารกิจทลายรังโจรใน Port Gellhorn"
+  },
+  {
+    "id": "col_c2_v1",
+    "ch": "Ch.2",
+    "cat": "รถ",
+    "name": "Wyman's Dominator",
+    "window": "EXCLUSIVE",
+    "loc": "Port Gellhorn (ช่วง Ch.2)",
+    "note": "Missable: รถแต่งเฉพาะช่วงเนื้อเรื่อง Ch.2"
+  },
+  {
+    "id": "col_c2_01",
+    "ch": "Ch.2",
+    "cat": "รถ",
+    "name": "Moses Reward Vehicle (Collect Moses' Gift)",
+    "window": "ANYTIME",
+    "loc": "อู่ของ Moses (Port Gellhorn)",
+    "note": "ทำภารกิจ Steal Vehicles for Moses ครบตามลิสต์เพื่อรับรถรางวัล"
+  },
+  {
+    "id": "col_c2_o1",
+    "ch": "Ch.2",
+    "cat": "เสื้อผ้า",
+    "name": "Arthur Morgan's Hat (RDR2 Easter Egg)",
+    "window": "EXCLUSIVE",
+    "loc": "Port Gellhorn Yard Sale (Ch.2)",
+    "note": "Missable Easter Egg: หมวกของ Arthur Morgan ที่งานขายของมือสองใน Port Gellhorn"
+  },
+  {
+    "id": "col_c2_m1",
+    "ch": "Ch.2",
+    "cat": "ของสะสม",
+    "name": "Vicki — Delights Dancers Collectible Card",
+    "window": "EXCLUSIVE",
+    "loc": "ห้องน้ำในออฟฟิศ Linda (Starlet Motel, Port Gellhorn)",
+    "note": "Missable: การ์ดชุด Delights Dancers — ควรเก็บก่อน Checking Out"
+  },
+  {
+    "id": "col_c2_m2",
+    "ch": "Ch.2",
+    "cat": "ของสะสม",
+    "name": "Bryson Powers Collectible Card",
+    "window": "EXCLUSIVE",
+    "loc": "ย่าน Port Gellhorn (Ch.2)",
+    "note": "Missable: การ์ดสะสมที่พลาดได้ในช่วง Ch.2"
+  },
+  {
+    "id": "col_c2_m3",
+    "ch": "Ch.2",
+    "cat": "ของสะสม",
+    "name": "Help Me Help You Help Me & Wizard Wang Magazines",
+    "window": "EXCLUSIVE",
+    "loc": "พื้นที่เนื้อเรื่อง Ch.2 (Port Gellhorn)",
+    "note": "Missable: นิตยสารเฉพาะพื้นที่เนื้อเรื่อง Ch.2"
+  },
+  {
+    "id": "col_c3_w1",
+    "ch": "Ch.3",
+    "cat": "ปืน",
+    "name": "Monty's 1992 Pistol (Gold Embossed)",
+    "window": "EXCLUSIVE",
+    "loc": "พื้นห้องถ่ายภาพ ระหว่างภารกิจ The Missing Link (Lucia)",
+    "note": "Missable: ปืนพกทองแกะสลัก — ต้องรีบหยิบหลังจัดการศัตรูตัวแรกตอนหลบหนีใน Ch.3"
+  },
+  {
+    "id": "col_c3_w2",
+    "ch": "Ch.3",
+    "cat": "ปืน",
+    "name": "San4San Gorse 425 (Shotgun)",
+    "window": "ANYTIME",
+    "loc": "Illegal Op: Parlor Apartments (Rockridge)",
+    "note": "Unique Weapon Variant: ดรอปจากจุด Illegal Operation (อาคารเดียวกับ 1010 Mural #1)"
+  },
+  {
+    "id": "col_c3_w3",
+    "ch": "Ch.3",
+    "cat": "ปืน",
+    "name": "Black Eagle Import Kalinga .50",
+    "window": "ANYTIME",
+    "loc": "ตู้เซฟออฟฟิศโกดัง Black Eagle (Balsero)",
+    "note": "Unique Weapon Variant: ปืน .50 Cal ลายม้าลายด้ามแดง (ดูรหัสเซฟบน PC ในออฟฟิศ)"
+  },
+  {
+    "id": "col_c3_w4",
+    "ch": "Ch.3",
+    "cat": "ปืน",
+    "name": "Russo's 1992 (Heavy Pistol)",
+    "window": "ANYTIME",
+    "loc": "บังเกอร์ ปธน. Russo บน Sharktooth Island (เหนือ Waning Sands)",
+    "note": "Unique Weapon Variant: รหัสประตู 010317 · รหัสตู้เซฟ 2975"
+  },
+  {
+    "id": "col_c3_w5",
+    "ch": "Ch.3",
+    "cat": "ปืน",
+    "name": "Little Friend W-10 (Micro SMG)",
+    "window": "ANYTIME",
+    "loc": "ห้องเกิดเหตุ ชั้น 2 โรงแรม Sunlite Motel (Ocean Beach)",
+    "note": "Unique Weapon Variant: Micro SMG สีดำเทาด้าน"
+  },
+  {
+    "id": "col_c3_v1",
+    "ch": "Ch.3",
+    "cat": "รถ",
+    "name": "Pfister Growler (Del Rio Boulevard Garage)",
+    "window": "EXCLUSIVE",
+    "loc": "โรงรถย่าน Del Rio Boulevard (Vice City)",
+    "note": "Missable: รถสปอร์ต Pfister Growler เฉพาะช่วง Ch.3"
+  },
+  {
+    "id": "col_c3_01",
+    "ch": "Ch.3",
+    "cat": "รถ",
+    "name": "Granforma Tsunami Zorrusso",
+    "window": "ANYTIME",
+    "loc": "สายภารกิจ Randy (Ocean Beach)",
+    "note": "Standout Supercar จากสายงานขโมยรถของ Randy"
+  },
+  {
+    "id": "col_c3_v3",
+    "ch": "Ch.3",
+    "cat": "รถ",
+    "name": "Yago's Free Race Car (Race Against Yago)",
+    "window": "EXCLUSIVE",
+    "loc": "สายเควสต์ Yago (Vice City)",
+    "note": "Missable: ต้องทำภารกิจ Race Against Yago (มีรูปนาฬิกาทราย) ให้ทันใน Ch.3"
+  },
+  {
+    "id": "col_c3_v4",
+    "ch": "Ch.3",
+    "cat": "รถ",
+    "name": "1010 Cheetah + Southside Storage Garage",
+    "window": "EXCLUSIVE",
+    "loc": "โรงรถรหัสผ่าน 1010 ทางใต้ของ Salton (เหนือ Slator Towing Inc)",
+    "note": "Missable Reward: ปลดล็อกเมื่อถ่ายรูป 1010 Murals ครบ 5 จุด (ต้องจ่ายค่าลงทะเบียนรถเพื่อเก็บถาวร)"
+  },
+  {
+    "id": "col_c3_m1",
+    "ch": "Ch.3",
+    "cat": "ของสะสม",
+    "name": "5 × '1010 Murals' (Snapmatic Challenge)",
+    "window": "EXCLUSIVE",
+    "loc": "1) Rockridge 2) Downtown Compliance 3) Downtown Extraction 4) Ocean Beach Effluvia 5) Crosstown Subway",
+    "note": "MISSABLE! ต้องกดดูโพสต์ใน Snapmatic ก่อนโพสต์หายช่วงท้ายเกม ถ่ายครบ 5 จุดได้รหัส 1010 ปลดล็อก 1010 Cheetah"
+  },
+  {
+    "id": "col_c3_m2",
+    "ch": "Ch.3",
+    "cat": "ของสะสม",
+    "name": "Halifax Antique Statue Follow-up",
+    "window": "EXCLUSIVE",
+    "loc": "ร้านของเก่า Halifax (หลังภารกิจ Dubious Provenance)",
+    "note": "Missable: โทรตาม Halifax หลายรอบแล้ว Hangout คู่กันก่อนเริ่ม Heist Planning"
+  },
+  {
+    "id": "col_c4_w1",
+    "ch": "Ch.4",
+    "cat": "ปืน",
+    "name": "Zodiac Nipper .38 (Pistol)",
+    "window": "ANYTIME",
+    "loc": "Illegal Op: Ocean Beach Lab (Ocean City)",
+    "note": "Unique Weapon Variant: ดรอปจากจุด Illegal Operation ย่าน Ocean Beach"
+  },
+  {
+    "id": "col_c4_w2",
+    "ch": "Ch.4",
+    "cat": "ปืน",
+    "name": "Quarter Mile ES9 (Pistol)",
+    "window": "ANYTIME",
+    "loc": "Illegal Op: Chatfield Storage & Logistics (Waxman Island)",
+    "note": "Unique Weapon Variant: ดรอปจากจุด Illegal Operation บนเกาะ Waxman"
+  },
+  {
+    "id": "col_c4_w3",
+    "ch": "Ch.4",
+    "cat": "ปืน",
+    "name": "Guardia Brothers VF5 (SMG)",
+    "window": "ANYTIME",
+    "loc": "Illegal Op: Saber Shipping Facility (Balsero)",
+    "note": "Unique Weapon Variant: ดรอปจากจุด Illegal Operation ของแก๊ง Guardia Brothers"
+  },
+  {
+    "id": "col_c4_01",
+    "ch": "Ch.4",
+    "cat": "รถ",
+    "name": "Y Hotel Complimentary Luxury Cars (2 คัน)",
+    "window": "EXCLUSIVE",
+    "loc": "ล็อบบี้โรงแรม Y Hotel (ภารกิจ Company Cars)",
+    "note": "เฉพาะช่วง Ch.4: เลือกรับรถหรูฟรี 2 คันจาก Santino ที่ล็อบบี้โรงแรม"
+  },
+  {
+    "id": "col_c4_v2",
+    "ch": "Ch.4",
+    "cat": "รถ",
+    "name": "Pegassi Valiant Tempesta (Randy's Wish List)",
+    "window": "ANYTIME",
+    "loc": "สายเควสต์ Randy (Mamba GT → Mansion Thrax → Collect the Tempesta)",
+    "note": "Standout Supercar รางวัลใหญ่เมื่อส่งรถครบตาม Wish List ของ Randy"
+  },
+  {
+    "id": "col_c4_03",
+    "ch": "Ch.4",
+    "cat": "เสื้อผ้า",
+    "name": "Catering Disguise & Y Hotel Resort Set",
+    "window": "ANYTIME",
+    "loc": "VCIA Airport Prep (Fully Catered) / Y Hotel",
+    "note": "ชุดปลอมตัวพนักงานจัดเลี้ยงสนามบินและชุดรีสอร์ตหรู"
+  },
+  {
+    "id": "col_c4_m1",
+    "ch": "Ch.4",
+    "cat": "ของสะสม",
+    "name": "Story-Location Magazines (Ch.4)",
+    "window": "EXCLUSIVE",
+    "loc": "พื้นที่ภารกิจเนื้อเรื่อง Ch.4 (ก่อน Sunset)",
+    "note": "Missable: นิตยสารที่ซ่อนอยู่ในฉากภารกิจ Ch.4 ควรเช็กให้ครบก่อนเริ่ม Sunset"
+  },
+  {
+    "id": "col_c5_w1",
+    "ch": "Ch.5",
+    "cat": "ปืน",
+    "name": "Crabshack VF5 (SMG)",
+    "window": "ANYTIME",
+    "loc": "โรงจอดเรือสถานีวิจัยร้าง Pelican Valley",
+    "note": "Unique Weapon Variant: รหัสประตู 0212 (อยู่ในเซฟ) · รหัสตู้เซฟ 0072"
+  },
+  {
+    "id": "col_c5_w2",
+    "ch": "Ch.5",
+    "cat": "ปืน",
+    "name": "Deadringer 1992 & Money Bag 1992",
+    "window": "ANYTIME",
+    "loc": "รถบ้านฝั่งใต้ของ Moreau River (East Lummox County)",
+    "note": "Unique Weapon Variants 2 กระบอกในที่เดียว (บนพื้นและบนโซฟา)"
+  },
+  {
+    "id": "col_c5_w3",
+    "ch": "Ch.5",
+    "cat": "ปืน",
+    "name": "Standard Weapons 50 / 66 (100% Target)",
+    "window": "ANYTIME",
+    "loc": "Ammu-Nation ทั่ว Leonida (53 Guns, 9 Melee, 4 Explosives)",
+    "note": "เงื่อนไข 100% Completion: ปลดล็อกอาวุธมาตรฐานอย่างน้อย 50 จาก 66 ชิ้น (ไม่รวม 130 Variants)"
+  },
+  {
+    "id": "col_c5_01",
+    "ch": "Ch.5",
+    "cat": "รถ",
+    "name": "Tequesta Tactical Helicopter (Bird in the Hand)",
+    "window": "EXCLUSIVE",
+    "loc": "เพนต์เฮาส์ Tequesta Retreat (Ch.5)",
+    "note": "เฮลิคอปเตอร์ทหารจากภารกิจเปิดบท Chapter 5"
+  },
+  {
+    "id": "col_c5_v2",
+    "ch": "Ch.5",
+    "cat": "รถ",
+    "name": "5 × Wyman's Cars [Ultimate Edition]",
+    "window": "ANYTIME",
+    "loc": "Transgressor · Riata · Mamba GT · Reynolds Kit Car",
+    "note": "รถพิเศษ 5 คันเฉพาะผู้ซื้อ Ultimate Edition (Progress > Exploration)"
+  },
+  {
+    "id": "col_c5_o1",
+    "ch": "Ch.5",
+    "cat": "เสื้อผ้า",
+    "name": "34 Luxury Watches",
+    "window": "ANYTIME",
+    "loc": "ร้านเครื่องประดับและจุดลับทั่ว Vice City & Leonida",
+    "note": "สะสมนาฬิกาหรูครบ 34 เรือน (Progress > Exploration > Styles)"
+  },
+  {
+    "id": "col_c5_o2",
+    "ch": "Ch.5",
+    "cat": "เสื้อผ้า",
+    "name": "Magazine Styles & Tattoos (79 Styles Total)",
+    "window": "ANYTIME",
+    "loc": "13 Jason Styles · 15 Lucia Styles · 17 Magazine Tattoos",
+    "note": "ปลดล็อกแฟชั่นทรงผม/ชุด/รอยสักจากนิตยสารทั่วแมป"
+  },
+  {
+    "id": "col_c5_m1",
+    "ch": "Ch.5",
+    "cat": "ของสะสม",
+    "name": "61 Cheats (Post-Story Unlock)",
+    "window": "ANYTIME",
+    "loc": "ปลดล็อกหลังจบเนื้อเรื่องหลัก The End of the Road",
+    "note": "ระบบสูตรโกง 61 สูตรใน Progress Database"
+  },
+  {
+    "id": "col_w_wpn",
+    "ch": "World",
+    "cat": "ปืน",
+    "name": "130 Unique Weapon Variants (Master Tracker)",
+    "window": "ANYTIME",
+    "loc": "World Finds (39) · Illegal Ops (31) · Ammu-Nation (24) · Quests (15+)",
+    "note": "อาวุธแต่งพิเศษปรับแต่งสีไม่ได้ แต่เมื่อเก็บแล้วปลดล็อกให้ทั้ง Jason และ Lucia ทันที (เบิกได้จาก Locker/ท้ายรถ)"
+  },
+  {
+    "id": "col_w_veh",
+    "ch": "World",
+    "cat": "รถ",
+    "name": "280 Standout Vehicles (จากทั้งหมด 557 คัน)",
+    "window": "ANYTIME",
+    "loc": "26 หมวดย่อย (Ultra-Luxe, Street Racer, Donks, Lowriders, Mudder, Leonida Man ฯลฯ)",
+    "note": "รถรุ่นพื้นฐาน 277 คัน + รถแต่ง Standout 280 คัน (สแกนเก็บข้อมูลได้ตลอดเกม)"
+  },
+  {
+    "id": "col_w_ahol",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "112 Ahol Street Art (Geographies of Trash)",
+    "window": "ANYTIME",
+    "loc": "10 Mattresses · 8 Tires · 9 Wheels · 9 Fridges · 7 Armchairs · 8 TVs · 15 Containers · 13 Cones · 11 Buckets · 13 Pallets · 9 Chairs",
+    "note": "งานสตรีตอาร์ต 112 ชิ้นทั่ว Vice City & Leonida"
+  },
+  {
+    "id": "col_w_waink",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "108 WAiNK Scans (5 Types)",
+    "window": "ANYTIME",
+    "loc": "31 Landmarks · 35 Curiosities · 23 Sculptures · 4 Peewees Billboards · 15 No Flusher Tags",
+    "note": "ถ่ายภาพ/สแกนจุดแลนด์มาร์กและจุดแปลกตาในแอป WAiNK (ต้องการ 100 Scans สำหรับ 100% Checklist)"
+  },
+  {
+    "id": "col_w_dive",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "33 Underwater Discoveries",
+    "window": "ANYTIME",
+    "loc": "ซากเรือจมและจุดดำน้ำรอบน่านน้ำ Leonida",
+    "note": "เก็บหลังปลดล็อกชุดดำน้ำใน Ch.1"
+  },
+  {
+    "id": "col_w_mag",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "27 Magazines, Books & Comics + 7 Book Swaps",
+    "window": "ANYTIME",
+    "loc": "ร้านหนังสือ จุดพัก และจุดแลกหนังสือ 7 แห่งทั่ว Leonida",
+    "note": "บางเล่มอยู่ในสถานที่ภารกิจเนื้อเรื่อง ควรเก็บขณะเล่นแต่ละบท"
+  },
+  {
+    "id": "col_w_med",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "18 Meditation Spots",
+    "window": "ANYTIME",
+    "loc": "จุดชมวิวและจุดนั่งสมาธิ 18 แห่งทั่ว Leonida",
+    "note": "Exploration Checklist"
+  },
+  {
+    "id": "col_w_flam",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "125 Cocaine Flamingos",
+    "window": "ANYTIME",
+    "loc": "รูปปั้นนกฟลามิงโกซ่อนของ 125 จุดทั่วแผนที่",
+    "note": "Exploration Checklist (คล้าย Hidden Packages ภาคคลาสสิก)"
+  },
+  {
+    "id": "col_w_play",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "2 Unique Playlists",
+    "window": "ANYTIME",
+    "loc": "Exploration > Unique Playlists",
+    "note": "เพลย์ลิสต์เพลงลับ 2 ชุด"
+  },
+  {
+    "id": "col_w_stunt",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "397 Stunts (Jumps / Bridges / Knife / Base)",
+    "window": "ANYTIME",
+    "loc": "130 Stunt Jumps · 202 Under the Bridges · 40 Knife Flights · 25 Base Jumps",
+    "note": "กิจกรรมผาดโผนรวม 397 จุดทั่วแผนที่"
+  },
+  {
+    "id": "col_w_anim",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "255 Animals & 15 Bret's Hunting Decks",
+    "window": "ANYTIME",
+    "loc": "61 Hunting · 35 Fish · 60 Birds · 34 Cats & Dogs · 18 Mammals · 18 Aquatic · 6 Reptiles · 23 Other",
+    "note": "ถ่ายรูป/ล่าสัตว์ทั่วรัฐ Leonida (เปิดระบบเต็มหลังเควสต์ Bret Vogel)"
+  },
+  {
+    "id": "col_card_01",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 01: Vice City Flamingos (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Baseball",
+    "note": "การ์ดสะสมชุดที่ 1/18 (เก็บสีซ้ำขายได้แต่ไม่นับซ้ำในเซ็ต)"
+  },
+  {
+    "id": "col_card_02",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 02: Vice City Narcos (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Basketball",
+    "note": "การ์ดสะสมชุดที่ 2/18"
+  },
+  {
+    "id": "col_card_03",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 03: Vice City Manatees (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Football",
+    "note": "การ์ดสะสมชุดที่ 3/18"
+  },
+  {
+    "id": "col_card_04",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 04: Vice City Club De Fútbol (30 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Soccer",
+    "note": "การ์ดสะสมชุดที่ 4/18"
+  },
+  {
+    "id": "col_card_05",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 05: Liberty City Swingers (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Baseball",
+    "note": "การ์ดสะสมชุดที่ 5/18"
+  },
+  {
+    "id": "col_card_06",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 06: Liberty City Penetrators (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Basketball",
+    "note": "การ์ดสะสมชุดที่ 6/18"
+  },
+  {
+    "id": "col_card_07",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 07: Liberty City Wrath (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Football",
+    "note": "การ์ดสะสมชุดที่ 7/18"
+  },
+  {
+    "id": "col_card_08",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 08: Los Santos Corkers (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Baseball",
+    "note": "การ์ดสะสมชุดที่ 8/18"
+  },
+  {
+    "id": "col_card_09",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 09: Los Santos Panic (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Basketball",
+    "note": "การ์ดสะสมชุดที่ 9/18"
+  },
+  {
+    "id": "col_card_10",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 10: Los Santos Pounders (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Football",
+    "note": "การ์ดสะสมชุดที่ 10/18"
+  },
+  {
+    "id": "col_card_11",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 11: Backyard Wrestling (12 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Novelty",
+    "note": "การ์ดสะสมชุดที่ 11/18"
+  },
+  {
+    "id": "col_card_12",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 12: America's Next Top Hooker (24 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Novelty",
+    "note": "การ์ดสะสมชุดที่ 12/18"
+  },
+  {
+    "id": "col_card_13",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 13: Delights Dancers (18 Cards)",
+    "window": "EXCLUSIVE",
+    "loc": "Collectible Card Sets — Dancers (มีใบ Missable ใน Ch.2)",
+    "note": "การ์ดสะสมชุดที่ 13/18 — ระวังใบ Vicki ในห้องน้ำออฟฟิศ Starlet Motel ช่วง Ch.2"
+  },
+  {
+    "id": "col_card_14",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 14: Jack of Hearts Dancers (36 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Dancers",
+    "note": "การ์ดสะสมชุดที่ 14/18"
+  },
+  {
+    "id": "col_card_15",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 15: Nine1Nine Dancers (36 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Dancers",
+    "note": "การ์ดสะสมชุดที่ 15/18"
+  },
+  {
+    "id": "col_card_16",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 16: The Legends of Ratface (36 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Comics",
+    "note": "การ์ดสะสมชุดที่ 16/18"
+  },
+  {
+    "id": "col_card_17",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 17: Right Wing: America's Hero (36 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Comics",
+    "note": "การ์ดสะสมชุดที่ 17/18"
+  },
+  {
+    "id": "col_card_18",
+    "ch": "World",
+    "cat": "ของสะสม",
+    "name": "Card Set 18: Ed Comics Universe (36 Cards)",
+    "window": "ANYTIME",
+    "loc": "Collectible Card Sets — Comics",
+    "note": "การ์ดสะสมชุดที่ 18/18"
+  }
+];
+
+  const DEFAULT_FB = {
+    apiKey: "AIzaSyDFLV6LY4-qFtnL5bx21Dg0T-KfAJY2N0Y",
+    authDomain: "gta-vi-mission-list.firebaseapp.com",
+    projectId: "gta-vi-mission-list",
+    storageBucket: "gta-vi-mission-list.firebasestorage.app",
+    messagingSenderId: "307152258964",
+    appId: "1:307152258964:web:8c1fcdd1614cd7b8b43181"
+  };
+
+  const FB_V = '11.0.2';
+  const COLL = 'gta6_sync_profiles';
+  const MAP_URL = 'https://fbritoferreira.github.io/gta6/';
+  const K = {
+    DONE: 'gta6_checklist_completed_v2',
+    OWN: 'gta6_collection_owned_v1',
+    SYNC: 'gta6_active_sync_id_v2',
+    DEV: 'gta6_device_token_v2',
+    PATCH: 'gta6_custom_data_patch_v1',
+    BM: 'gta6_map_bookmarks_v1',
+    MV: 'gta6_map_last_view_v1',
+    CFG: 'gta6_custom_fb_config_v2'
+  };
+
+  // Backwards-compatible internal keys with English display labels
+  const CAT_META = {
+    'ปืน': { icon: '🔫', label: 'Weapons' },
+    'รถ': { icon: '🚗', label: 'Vehicles' },
+    'เสื้อผ้า': { icon: '👕', label: 'Outfits' },
+    'ของสะสม': { icon: '💎', label: 'Collectibles' }
+  };
+  const CAT_ALIAS = { Weapons: 'ปืน', Vehicles: 'รถ', Outfits: 'เสื้อผ้า', Misc: 'ของสะสม', Collectibles: 'ของสะสม' };
+  const normalizeCat = c => CAT_META[c] ? c : (CAT_ALIAS[c] || null);
+
+  const PRESETS = [
+    { n: '🌐 Overview', v: '' },
+    { n: '📍 Sample View', v: '3.76/411.3/715.0' }
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+  const validIds = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x));
+  const uniqBy = (a, keyFn) => [...new Map(a.map(x => [keyFn(x), x])).values()];
+
+  let done = new Set(validIds(jget(K.DONE, [])));
+  let owned = new Set(validIds(jget(K.OWN, [])));
+  let bms = uniqBy((jget(K.BM, []) || []).filter(b => b && typeof b.n === 'string' && typeof b.v === 'string'), b => `${b.n}|${b.v}`);
+  let patch = (p => ({
+    missions: Array.isArray(p?.missions) ? p.missions : [],
+    collections: Array.isArray(p?.collections) ? p.collections : []
+  }))(jget(K.PATCH, {}));
+
+  const st = {
+    tab: 'missions',
+    q: '', ch: 'ALL', type: 'ALL', excl: false, hide: false, char: 'ALL',
+    cq: '', cCh: 'ALL', cCat: 'ALL', cMiss: false, cExcl: false,
+    mv: jget(K.MV, '')
+  };
+
+  let _missionsCache = null, _colsCache = null;
+  const invalidateDataCache = () => { _missionsCache = null; _colsCache = null; };
+  const missions = () => (_missionsCache ??= uniqBy([...BASE_MISSIONS, ...patch.missions], x => x.id));
+  const cols = () => (_colsCache ??= uniqBy([...BASE_COLLECTIONS, ...patch.collections], x => x.id));
+
+  function toast(msg, type = 'info') {
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.textContent = msg;
+    $('#toasts').append(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  function openDlg(title, html) {
+    $('#dlg').innerHTML = `<form method="dialog" class="dh"><h2>${esc(title)}</h2><button aria-label="Close">✕</button></form><div class="db">${html}</div>`;
+    $('#dlg').showModal();
+  }
+  $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
+
+  function syncTopHeight() {
+    const h = $('#topBar')?.offsetHeight || 58;
+    document.documentElement.style.setProperty('--top', h + 'px');
+  }
+  addEventListener('resize', syncTopHeight);
+
+  /* ---------- Renderers ---------- */
+  const groupByChapter = list => {
+    const g = {};
+    list.forEach(x => (g[x.ch] ??= []).push(x));
+    return Object.keys(CHAPTER_META).filter(k => g[k]).map(k => [k, g[k]]);
+  };
+
+  const renderChapterPin = (k, allInCh, set) => {
+    const meta = CHAPTER_META[k];
+    const doneCnt = allInCh.filter(x => set.has(x.id)).length;
+    return `<div class="ch-pin" style="--c:${meta.c};--c-bg:${meta.cBg}">
+      <div class="ch-pin-left">
+        <span class="ch-badge">${esc(k)}</span>
+        <span class="ch-title">${esc(meta.title)}</span>
+        <span class="ch-area">— ${esc(meta.area)}</span>
+      </div>
+      <span class="ch-stat">${doneCnt} / ${allInCh.length}</span>
+    </div>`;
+  };
+
+  const renderChapterChips = (field, all, set, cur) =>
+    [['ALL', 'All'], ...Object.keys(CHAPTER_META).filter(k => all.some(x => x.ch === k)).map(k => [k, k])].map(([k, l]) => {
+      const subset = k === 'ALL' ? all : all.filter(x => x.ch === k);
+      const cnt = subset.filter(x => set.has(x.id)).length;
+      return `<button class="chip" data-f="${field}" data-v="${k}" aria-pressed="${cur === k}">${l} <span style="opacity:.78">${cnt}/${subset.length}</span></button>`;
+    }).join('');
+
+  const STATUS_TAG = {
+    ponr: '<i class="tg tg-rd">PONR</i> ',
+    warn: '<i class="tg tg-am">⚠️ Caution</i> ',
+    unlock: '<i class="tg tg-gr">🔓 Unlock</i> '
+  };
+
+  function missionRowClasses(m, baseCls = '') {
+    const statusCls = ['ponr', 'warn', 'unlock'].includes(m.status) ? 'row-' + m.status : '';
+    return [baseCls, done.has(m.id) ? 'is-done' : '', statusCls].filter(Boolean).join(' ');
+  }
+
+  function missionNoteHTML(m) {
+    const winTag = m.window === 'EXCLUSIVE'
+      ? '<i class="tg tg-rd">🚨 Missable</i> '
+      : '<i class="tg tg-sk">Anytime</i> ';
+    const statusTag = STATUS_TAG[m.status] || '';
+    return `${winTag}${statusTag}<span>${esc(m.note)}</span>`;
+  }
+
+  function renderMissionDesktopRow(m) {
+    const on = done.has(m.id);
+    const cls = missionRowClasses(m);
+    const typeTag = m.mType === 'SIDE'
+      ? '<i class="tg tg-am">Side</i>'
+      : '<i class="tg tg-pk">Main</i>';
+    const isAutoMap = String(m.map || '').startsWith('(');
+
+    return `<tr class="${cls}">
+      <td style="text-align:center"><input class="chk" type="checkbox" data-k="m" data-id="${esc(m.id)}" ${on ? 'checked' : ''} aria-label="${esc(m.story)}" /></td>
+      <td>${typeTag}</td>
+      <td>${m.num ? `<span style="font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-right:5px">#${esc(m.num)}</span>` : ""}<span class="story-name">${esc(m.story)}</span></td>
+      <td><span class="map-label ${isAutoMap ? 'auto' : ''}">${esc(m.map)}</span></td>
+      <td><i class="tg tg-sk">${esc(m.char)}</i></td>
+      <td style="color:#cbd5e1;font-size:12.5px">${esc(m.giver)}</td>
+      <td style="font-size:12.5px;line-height:1.5">${missionNoteHTML(m)}</td>
+    </tr>`;
+  }
+
+  function renderMissionMobileCard(m) {
+    const on = done.has(m.id);
+    const cls = missionRowClasses(m, 'm-card');
+    const typeTag = m.mType === 'SIDE'
+      ? '<i class="tg tg-am">Side</i>'
+      : '<i class="tg tg-pk">Main</i>';
+    const isAutoMap = String(m.map || '').startsWith('(');
+
+    return `<label class="${cls}">
+      <input class="chk" type="checkbox" data-k="m" data-id="${esc(m.id)}" ${on ? 'checked' : ''} />
+      <span class="m-card-body">
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="story-name">${m.num ? `<span style="font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-right:4px">#${esc(m.num)}</span>` : ""}${esc(m.story)}</span>
+          <span style="display:inline-flex;gap:4px;flex-wrap:wrap">${typeTag}<i class="tg tg-sk">${esc(m.char)}</i></span>
+        </span>
+        <span style="font-size:12.5px;color:#94a3b8">🗺️ <span class="map-label ${isAutoMap ? 'auto' : ''}">${esc(m.map)}</span> · 👤 ${esc(m.giver)}</span>
+        <span style="font-size:12.5px;line-height:1.45">${missionNoteHTML(m)}</span>
+      </span>
+    </label>`;
+  }
+
+  function renderMissions() {
+    const all = missions();
+    const q = st.q.trim().toLowerCase();
+    const filtered = all.filter(m =>
+      (st.ch === 'ALL' || m.ch === st.ch) &&
+      (st.type === 'ALL' || (m.mType || 'MAIN') === st.type) &&
+      (!st.excl || m.window === 'EXCLUSIVE') &&
+      (!st.hide || !done.has(m.id)) &&
+      (st.char === 'ALL' || String(m.char).includes(st.char)) &&
+      (!q || [m.num || '', m.chFull, m.story, m.map, m.char, m.giver, m.note].join(' ').toLowerCase().includes(q))
+    );
+
+    $('#mCh').innerHTML = renderChapterChips('ch', all, done, st.ch);
+
+    if (!filtered.length) {
+      $('#mList').innerHTML = '<div class="glass empty">ไม่พบภารกิจที่ตรงกับเงื่อนไขการค้นหา</div>';
+      return;
+    }
+
+    $('#mList').innerHTML = groupByChapter(filtered).map(([k, list]) => {
+      const allInCh = all.filter(m => m.ch === k);
+      return `<section class="ch-group">
+        ${renderChapterPin(k, allInCh, done)}
+        <div class="table-wrap">
+          <table class="mission-table">
+            <thead>
+              <tr>
+                <th style="width:6%;text-align:center">Done</th>
+                <th style="width:9%">Type</th>
+                <th style="width:18%">Story Title</th>
+                <th style="width:19%;color:#ff85bc">Map Label</th>
+                <th style="width:10%">Character</th>
+                <th style="width:16%">Giver / Target</th>
+                <th style="width:22%">Timing &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>${list.map(renderMissionDesktopRow).join('')}</tbody>
+          </table>
+        </div>
+        <div class="mob-cards">${list.map(renderMissionMobileCard).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+
+  function renderCollectionCard(c) {
+    const on = owned.has(c.id);
+    const excl = c.window === 'EXCLUSIVE';
+    const cm = CAT_META[c.cat] || { icon: '📦', label: c.cat };
+    return `<article class="col-card ${on ? 'is-owned' : ''} ${excl ? 'is-excl' : ''}">
+      <div style="display:grid;gap:6px">
+        <div class="col-top">
+          <span class="tg tg-sk">${esc(c.ch)} · ${cm.icon} ${esc(cm.label)}</span>
+          <span class="tg ${excl ? 'tg-rd' : 'tg-gr'}">${excl ? '🚨 Missable' : 'Anytime'}</span>
+        </div>
+        <div class="col-name">${esc(c.name)}</div>
+        <div class="col-meta">📍 ${esc(c.loc)}</div>
+        <div class="col-note">${esc(c.note)}</div>
+      </div>
+      <button class="col-toggle" data-act="toggleCol" data-id="${esc(c.id)}">
+        ${on ? '✅ Owned (Undo)' : '⬜ Mark as Owned'}
+      </button>
+    </article>`;
+  }
+
+  function renderCollection() {
+    const all = cols();
+    const q = st.cq.trim().toLowerCase();
+    const ownedCnt = all.filter(c => owned.has(c.id)).length;
+    const missCnt = all.length - ownedCnt;
+    const exclCnt = all.filter(c => c.window === 'EXCLUSIVE').length;
+
+    $('#colSummary').innerHTML = `
+      <span class="tg tg-gr">✅ Owned: ${ownedCnt}</span>
+      <span class="tg tg-am">❌ Missing: ${missCnt}</span>
+      <span class="tg tg-rd">🚨 Missable: ${exclCnt}</span>
+    `;
+
+    $('#cCh').innerHTML = renderChapterChips('cCh', all, owned, st.cCh);
+
+    const filtered = all.filter(c =>
+      (st.cCh === 'ALL' || c.ch === st.cCh) &&
+      (st.cCat === 'ALL' || c.cat === st.cCat) &&
+      (!st.cMiss || !owned.has(c.id)) &&
+      (!st.cExcl || c.window === 'EXCLUSIVE') &&
+      (!q || [c.ch, c.cat, CAT_META[c.cat]?.label || '', c.name, c.loc, c.note].join(' ').toLowerCase().includes(q))
+    );
+
+    if (!filtered.length) {
+      $('#cList').innerHTML = '<div class="glass empty">ไม่พบของสะสมที่ตรงกับเงื่อนไขการค้นหา</div>';
+      return;
+    }
+
+    $('#cList').innerHTML = groupByChapter(filtered).map(([k, list]) => {
+      const allInCh = all.filter(c => c.ch === k);
+      return `<section class="ch-group">
+        ${renderChapterPin(k, allInCh, owned)}
+        <div class="col-grid">${list.map(renderCollectionCard).join('')}</div>
+      </section>`;
+    }).join('');
+  }
+
+  const mapUrl = v => MAP_URL + (v ? '?view=' + encodeURIComponent(v) : '');
+  function renderMap() {
+    const all = [...PRESETS, ...bms];
+    $('#mapChips').innerHTML = all.map((b, i) =>
+      `<span class="chip ${b.v === st.mv ? 'act' : ''}">
+        <button data-act="mv" data-i="${i}">${esc(b.n)}</button>
+        ${i >= PRESETS.length ? `<button data-act="mvdel" data-i="${i}" aria-label="Delete ${esc(b.n)}">×</button>` : ''}
+      </span>`
+    ).join('') + '<button class="chip" data-act="mvadd">＋ Save View</button>';
+
+    const u = mapUrl(st.mv);
+    const fr = $('#mapFrame');
+    if (fr.dataset.u !== u) {
+      fr.dataset.u = u;
+      fr.src = u;
+    }
+    $('#mapOpen').href = u;
+  }
+
+  function renderProgress() {
+    const M = missions(), C = cols();
+    const dm = M.filter(m => done.has(m.id)).length;
+    const dc = C.filter(c => owned.has(c.id)).length;
+    $('#nM').textContent = `${dm}/${M.length}`;
+    $('#nC').textContent = `${dc}/${C.length}`;
+
+    $('#heroCard').hidden = st.tab === 'map';
+    const [title, cur, tot] = st.tab === 'collection'
+      ? ['Collection Progress', dc, C.length]
+      : ['Missions Progress', dm, M.length];
+    const pct = tot ? Math.round((cur / tot) * 100) : 0;
+    $('#pTitle').textContent = title;
+    $('#pLabel').textContent = `${cur} / ${tot} (${pct}%)`;
+    $('#pBar').style.width = pct + '%';
+  }
+
+  function renderAll() {
+    syncTopHeight();
+    $$('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)));
+    ['missions', 'collection', 'map'].forEach(t => { $('#p-' + t).hidden = t !== st.tab; });
+    renderProgress();
+    ({ missions: renderMissions, collection: renderCollection, map: renderMap })[st.tab]();
+    $$('button[data-f]').forEach(b => {
+      const f = b.dataset.f;
+      b.setAttribute('aria-pressed', String(b.dataset.t ? !!st[f] : st[f] === b.dataset.v));
+    });
+  }
+
+  /* ---------- Event Delegation (XSS-safe, zero inline handlers) ---------- */
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.k === 'm') {
+      const id = t.dataset.id;
+      t.checked ? done.add(id) : done.delete(id);
+      persist();
+      renderAll();
+    } else if (t.matches('select[data-f]')) {
+      st[t.dataset.f] = t.value;
+      renderAll();
+    }
+  });
+
+  let searchTimer = 0;
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches('input[data-f]')) {
+      st[t.dataset.f] = t.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderAll, 120);
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tab) {
+      st.tab = b.dataset.tab;
+      renderAll();
+      scrollTo({ top: 0, behavior: 'instant' });
+    } else if (b.dataset.f) {
+      const f = b.dataset.f;
+      st[f] = b.dataset.t ? !st[f] : b.dataset.v;
+      renderAll();
+    } else if (b.dataset.act && ACT[b.dataset.act]) {
+      ACT[b.dataset.act](b);
+    }
+  });
+
+  /* ---------- Actions ---------- */
+  let installEv = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
+
+  const dl = (name, blob) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  };
+
+  const loadScript = src => new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => no(new Error('โหลดไลบรารีไม่สำเร็จ'));
+    document.head.append(s);
+  });
+
+  const setMv = v => {
+    st.mv = v;
+    localStorage.setItem(K.MV, JSON.stringify(v));
+    renderAll();
+  };
+
+  function parseView(txt) {
+    txt = String(txt || '').trim();
+    let v = txt;
+    try { v = new URL(txt).searchParams.get('view') || ''; } catch {}
+    v = decodeURIComponent(v);
+    return /^-?[\d.]+(\/-?[\d.]+){2}$/.test(v) ? v : null;
+  }
+
+  function parseFbConfig(rawText) {
+    const cleaned = rawText.replace(/(^|[^:])\/\/.*$/gm, '$1').replace(/\/\*[\s\S]*?\*\//g, '');
+    const a = cleaned.indexOf('{'), z = cleaned.lastIndexOf('}');
+    if (a < 0 || z <= a) throw new Error('ไม่พบโครงสร้างอ็อบเจกต์ { ... }');
+    const jsonReady = cleaned.slice(a, z + 1)
+      .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+      .replace(/'/g, '"')
+      .replace(/,\s*}/g, '}');
+    const parsed = JSON.parse(jsonReady);
+    if (!parsed.apiKey || !parsed.projectId) throw new Error('ต้องมี apiKey และ projectId');
+    return parsed;
+  }
+
+  const ACT = {
+    toggleCol(b) {
+      const id = b.dataset.id;
+      if (!id) return;
+      owned.has(id) ? owned.delete(id) : owned.add(id);
+      persist();
+      renderAll();
+    },
+
+    menu() {
+      openDlg('Menu', `
+        <button class="btn" data-act="xlsx">📊 Export Excel (.xlsx)</button>
+        <button class="btn" data-act="img" data-fmt="png">🖼️ Export PNG</button>
+        <button class="btn" data-act="img" data-fmt="jpeg">📷 Export JPEG</button>
+        <button class="btn" data-act="update">🔄 Data / Export (JSON)</button>
+        <button class="btn" data-act="fbCfg">⚙️ Firebase Config</button>
+        ${installEv ? '<button class="btn sk" data-act="install">📲 Install App (PWA)</button>' : ''}
+        <button class="btn" data-act="help">💡 Missable Guide</button>
+        <button class="btn dg" data-act="reset">↺ Reset Current Tab</button>
+      `);
+    },
+
+    help() {
+      openDlg('💡 Guide & Color Legend', `
+        <p style="margin:0"><i class="tg tg-rd">PONR</i> <b>แถบสีแดง (Point of No Return):</b> จุดตัดของบทหรือจุดจบเกม เริ่มแล้วจะล็อกเนื้อเรื่องยาวหรือเสียพื้นที่/ของบางอย่างถาวร (เช่น <em>Tourist Trap</em>, <em>Checking Out</em>, <em>Sunset</em>, <em>Protective Custody</em>)</p>
+        <p style="margin:0"><i class="tg tg-am">⚠️ Caution</i> <b>แถบสีเหลืองอำพัน/น้ำตาล:</b> จุดระวังพิเศษหรือภารกิจที่พลาดได้หากเดินเรื่องเลยจุดตัด (เช่น <em>Coming Home</em>, <em>Clear Skies</em>, <em>Donnie's Lost Drugs</em>)</p>
+        <p style="margin:0"><i class="tg tg-gr">🔓 Unlock</i> <b>แถบสีเขียว:</b> ภารกิจปลดล็อกระบบสำคัญหรือภารกิจปล้นใหญ่ (เช่น <em>Coffee Break</em> ปลดล็อกการสลับตัวละคร, <em>The Cartel Heist</em>, <em>VCIA Takedown</em>)</p>
+        <p style="margin:0"><i class="tg tg-sk">Anytime</i> ย้อนกลับมาเก็บหรือทำต่อได้ภายหลัง</p>
+        <p class="hint" style="margin:0">⚠️ สามารถเพิ่มหรือปรับปรุงข้อมูลได้ตลอดผ่านปุ่ม <b>🔄 Data / Export</b></p>
+      `);
+    },
+
+    install() {
+      installEv?.prompt();
+      installEv = null;
+      $('#dlg').close();
+    },
+
+    reset() {
+      if (st.tab === 'map') { toast('แท็บ Map ไม่มีเช็กลิสต์ให้รีเซ็ต'); return; }
+      const [label, set] = st.tab === 'collection' ? ['Collection', owned] : ['Missions', done];
+      if (confirm(`ต้องการล้างเครื่องหมายถูกของ ${label} ทั้งหมดใช่หรือไม่?`)) {
+        set.clear();
+        persist();
+        renderAll();
+        if ($('#dlg').open) $('#dlg').close();
+        toast(`รีเซ็ต ${label} เรียบร้อยแล้ว`);
+      }
+    },
+
+    update() {
+      openDlg('🔄 Data / Export & Import', `
+        <div class="btn-row">
+          <button class="btn sk" data-act="genSummary">📋 Summary for AI</button>
+          <button class="btn" data-act="backup">💾 JSON Backup</button>
+        </div>
+        <label for="impTxt">วาง JSON (Backup หรือ {"missions":[...],"collections":[...]}) — รวมเข้าของเดิมไม่ลบทับ</label>
+        <textarea id="impTxt" rows="8" placeholder='กด "Summary for AI" หรือวาง JSON Patch ที่นี่...'></textarea>
+        <input type="file" id="impFile" accept=".json,application/json" />
+        <div class="btn-row">
+          <button class="btn" data-act="copyImp">📄 Copy</button>
+          <button class="btn pr" data-act="doImport">✅ Apply JSON</button>
+        </div>
+        <button class="btn dg" data-act="clearPatch">Clear Custom Patch</button>
+      `);
+      $('#impFile').onchange = async e => {
+        if (e.target.files[0]) $('#impTxt').value = await e.target.files[0].text();
+      };
+    },
+
+    genSummary() {
+      const M = missions(), C = cols();
+      const missCols = C.filter(c => !owned.has(c.id));
+      const exclMiss = missCols.filter(c => c.window === 'EXCLUSIVE');
+      const txt = [
+        `# GTA VI Tracker Summary (${new Date().toISOString().slice(0, 10)})`,
+        `- Missions Done: ${done.size} / ${M.length}`,
+        `- Collections Owned: ${owned.size} / ${C.length} (Missing: ${missCols.length}, Missable Missing: ${exclMiss.length})`,
+        `- Custom Patch: missions=${patch.missions.length}, collections=${patch.collections.length}`,
+        `- Missing Missable Items: ${exclMiss.map(c => `${c.ch}:${c.name}`).join(', ') || 'None'}`,
+        ``,
+        `ส่งข้อมูลใหม่ในรูปแบบ JSON Patch:`,
+        JSON.stringify({ missions: [], collections: [] }, null, 2)
+      ].join('\n');
+      $('#impTxt').value = txt;
+      toast('สร้างสรุปเรียบร้อยแล้ว', 'success');
+    },
+
+    copyImp() {
+      const v = $('#impTxt')?.value || '';
+      if (!v.trim()) { toast('ยังไม่มีข้อความในกล่อง', 'error'); return; }
+      navigator.clipboard?.writeText(v).then(() => toast('คัดลอกข้อความแล้ว', 'success'));
+    },
+
+    backup() {
+      dl('gta6-tracker-backup.json', new Blob([JSON.stringify({
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        completedMissions: [...done],
+        ownedCollections: [...owned],
+        bookmarks: bms,
+        missions: patch.missions,
+        collections: patch.collections
+      }, null, 2)], { type: 'application/json' }));
+      toast('ดาวน์โหลด JSON Backup แล้ว', 'success');
+    },
+
+    doImport() {
+      const raw = $('#impTxt').value;
+      const a = raw.indexOf('{'), z = raw.lastIndexOf('}');
+      try {
+        if (a < 0 || z < a) throw new Error('ไม่พบโครงสร้าง JSON');
+        const j = JSON.parse(raw.slice(a, z + 1));
+        validIds(j.completedMissions || j.completedIds).forEach(i => done.add(i));
+        validIds(j.ownedCollections).forEach(i => owned.add(i));
+        if (Array.isArray(j.bookmarks)) {
+          const validBms = j.bookmarks.filter(b => b && typeof b.n === 'string' && typeof b.v === 'string');
+          bms = uniqBy([...bms, ...validBms], b => `${b.n}|${b.v}`);
+          localStorage.setItem(K.BM, JSON.stringify(bms));
+        }
+        const cleanM = x => x && /^[\w-]{1,40}$/.test(x.id) && CHAPTER_META[x.ch] ? {
+          num: x.num ? String(x.num).slice(0, 8) : '', id: x.id, ch: x.ch, chFull: CHAPTER_META[x.ch].title,
+          mType: x.mType === 'SIDE' ? 'SIDE' : 'MAIN',
+          window: x.window === 'EXCLUSIVE' ? 'EXCLUSIVE' : 'ANYTIME',
+          story: String(x.story || '').slice(0, 90),
+          map: String(x.map || '').slice(0, 90),
+          char: String(x.char || 'Jason').slice(0, 30),
+          giver: String(x.giver || '').slice(0, 300),
+          note: String(x.note || '').slice(0, 400),
+          status: ['ponr', 'warn', 'unlock'].includes(x.status) ? x.status : 'normal'
+        } : null;
+        const cleanC = x => {
+          const cat = normalizeCat(x?.cat);
+          return x && /^[\w-]{1,40}$/.test(x.id) && CHAPTER_META[x.ch] && cat ? {
+            id: x.id, ch: x.ch, cat,
+            name: String(x.name || '').slice(0, 120),
+            window: x.window === 'EXCLUSIVE' ? 'EXCLUSIVE' : 'ANYTIME',
+            loc: String(x.loc || '').slice(0, 220),
+            note: String(x.note || '').slice(0, 400)
+          } : null;
+        };
+        patch = {
+          missions: uniqBy([...patch.missions, ...(j.missions || []).map(cleanM).filter(Boolean)], x => x.id),
+          collections: uniqBy([...patch.collections, ...(j.collections || []).map(cleanC).filter(Boolean)], x => x.id)
+        };
+        localStorage.setItem(K.PATCH, JSON.stringify(patch));
+        invalidateDataCache();
+        persist();
+        renderAll();
+        $('#dlg').close();
+        toast('อัปเดตข้อมูลเข้าแอปเรียบร้อย!', 'success');
+      } catch (e) {
+        toast('นำเข้าไม่สำเร็จ: ' + e.message, 'error');
+      }
+    },
+
+    clearPatch() {
+      patch = { missions: [], collections: [] };
+      localStorage.removeItem(K.PATCH);
+      invalidateDataCache();
+      renderAll();
+      toast('ล้างข้อมูล Patch ที่เพิ่มเองแล้ว');
+    },
+
+    async xlsx() {
+      try {
+        if (!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+        const wb = XLSX.utils.book_new();
+        const wsM = XLSX.utils.json_to_sheet(missions().map(m => ({
+          '#': m.num || '',
+          'Status': done.has(m.id) ? 'Done' : 'Pending',
+          'Chapter': m.chFull,
+          'Type': m.mType === 'SIDE' ? 'Side' : 'Main',
+          'Timing': m.window === 'EXCLUSIVE' ? 'Missable' : 'Anytime',
+          'Story Title': m.story,
+          'Map Label': m.map,
+          'Character': m.char,
+          'Giver / Target': m.giver,
+          'Notes': m.note
+        })));
+        wsM['!cols'] = [{ wch: 6 }, { wch: 10 }, { wch: 28 }, { wch: 10 }, { wch: 12 }, { wch: 26 }, { wch: 28 }, { wch: 15 }, { wch: 30 }, { wch: 44 }];
+        XLSX.utils.book_append_sheet(wb, wsM, 'Missions');
+
+        const wsC = XLSX.utils.json_to_sheet(cols().map(c => ({
+          'Status': owned.has(c.id) ? 'Owned' : 'Missing',
+          'Chapter': c.ch,
+          'Category': CAT_META[c.cat]?.label || c.cat,
+          'Item Name': c.name,
+          'Timing': c.window === 'EXCLUSIVE' ? 'Missable' : 'Anytime',
+          'Location': c.loc,
+          'Notes': c.note
+        })));
+        wsC['!cols'] = [{ wch: 10 }, { wch: 10 }, { wch: 12 }, { wch: 32 }, { wch: 12 }, { wch: 30 }, { wch: 42 }];
+        XLSX.utils.book_append_sheet(wb, wsC, 'Collection');
+
+        XLSX.writeFile(wb, 'GTA_VI_Tracker.xlsx');
+        toast('ดาวน์โหลด Excel สำเร็จ!', 'success');
+      } catch (e) {
+        toast('สร้าง Excel ไม่สำเร็จ: ' + e.message, 'error');
+      }
+    },
+
+    async img(b) {
+      const fmt = b.dataset.fmt || 'png';
+      const target = st.tab === 'collection' ? $('#cList') : $('#mList');
+      if (!target || st.tab === 'map') { toast('กรุณาสลับไปแท็บ Missions หรือ Collection ก่อนบันทึกภาพ'); return; }
+      try {
+        toast(`กำลังสร้างรูปภาพ ${fmt.toUpperCase()}...`);
+        if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        const clone = target.cloneNode(true);
+        clone.style.cssText = 'position:fixed;left:-9999px;top:0;width:1240px;background:#0b0e17;padding:16px;';
+        $$('.table-wrap', clone).forEach(el => { el.style.display = 'block'; });
+        $$('.mob-cards', clone).forEach(el => { el.style.display = 'none'; });
+        $$('.ch-pin', clone).forEach(el => { el.style.position = 'static'; });
+        $$('.col-grid', clone).forEach(el => { el.style.gridTemplateColumns = 'repeat(3, 1fr)'; });
+        document.body.append(clone);
+        try {
+          const canvas = await window.html2canvas(clone, { backgroundColor: '#0b0e17', scale: 2, useCORS: true });
+          const link = document.createElement('a');
+          link.download = `GTA_VI_${st.tab}.${fmt}`;
+          link.href = canvas.toDataURL(fmt === 'jpeg' ? 'image/jpeg' : 'image/png', 0.94);
+          link.click();
+          toast(`บันทึกรูปภาพ ${fmt.toUpperCase()} สำเร็จ!`, 'success');
+        } finally {
+          clone.remove();
+        }
+      } catch (e) {
+        toast('สร้างรูปภาพไม่สำเร็จ: ' + e.message, 'error');
+      }
+    },
+
+    mv(b) {
+      const item = [...PRESETS, ...bms][+b.dataset.i];
+      if (item) setMv(item.v);
+    },
+
+    mvdel(b) {
+      const i = +b.dataset.i - PRESETS.length;
+      if (bms[i] && confirm(`ลบปุ่มลัด "${bms[i].n}"?`)) {
+        bms.splice(i, 1);
+        localStorage.setItem(K.BM, JSON.stringify(bms));
+        renderAll();
+      }
+    },
+
+    mvadd() {
+      openDlg('＋ Save Map View', `
+        <label for="bmN">Bookmark Name</label>
+        <input id="bmN" maxlength="30" placeholder="เช่น Gold Gun Vice City, Hamlet Pier" />
+        <label for="bmU">Map URL (?view=...) หรือพิกัด zoom/x/y</label>
+        <input id="bmU" placeholder="https://fbritoferreira.github.io/gta6/?view=3.76/411.3/715.0" />
+        <button class="btn pr" data-act="bmSave">Save Bookmark</button>
+      `);
+    },
+
+    bmSave() {
+      const n = $('#bmN').value.trim();
+      const v = parseView($('#bmU').value);
+      if (!n || v === null) {
+        toast('กรุณาใส่ชื่อ และลิงก์ที่มี view=zoom/x/y', 'error');
+        return;
+      }
+      bms = uniqBy([...bms, { n, v }], b => `${b.n}|${b.v}`);
+      localStorage.setItem(K.BM, JSON.stringify(bms));
+      $('#dlg').close();
+      setMv(v);
+      toast(`บันทึกปุ่มลัด "${n}" แล้ว`, 'success');
+    },
+
+    sync() { syncDlg(); },
+
+    async syncGo(b) {
+      const id = $('#sid').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const mode = b.dataset.m;
+      if (id.length < 4 || id.length > 32) {
+        toast('Sync ID ต้องยาว 4–32 ตัว (A-Z, 0-9, _ , -)', 'error');
+        return;
+      }
+      try {
+        await fbReady();
+        const ref = fb.doc(fb.db, COLL, id);
+        const snap = await fb.getDoc(ref);
+        if (mode === 'new' && snap.exists()) {
+          const ex = snap.data();
+          if (ex.ownerDeviceToken && ex.ownerDeviceToken !== deviceToken()) {
+            toast('รหัสนี้มีผู้ใช้งานแล้ว กรุณาเปลี่ยนชื่อหรือกดสุ่มใหม่', 'error');
+            return;
+          }
+        }
+        if (mode === 'join' && !snap.exists()) {
+          toast('ไม่พบรหัสนี้ในฐานข้อมูล กรุณาตรวจสอบตัวสะกด', 'error');
+          return;
+        }
+        localStorage.setItem(K.SYNC, id);
+        syncId = id;
+        subscribe();
+        $('#dlg').close();
+        toast(`เชื่อมต่อ Sync ID: ${id} สำเร็จ!`, 'success');
+      } catch (e) {
+        toast('เชื่อมต่อไม่สำเร็จ: ' + (e.code || e.message), 'error');
+      }
+    },
+
+    rand() {
+      const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      const r = crypto.getRandomValues(new Uint8Array(12));
+      $('#sid').value = 'GTA6-' + [...r].map(x => A[x % A.length]).join('');
+    },
+
+    copyId() {
+      navigator.clipboard?.writeText(syncId).then(() => toast('คัดลอก Sync ID แล้ว', 'success'));
+    },
+
+    unsync() {
+      if (unsub) unsub();
+      unsub = null;
+      syncId = '';
+      localStorage.removeItem(K.SYNC);
+      setSync('local');
+      $('#dlg').close();
+      toast('ยกเลิกการซิงก์แล้ว (ข้อมูลในเครื่องยังอยู่ครบ)');
+    },
+
+    fbCfg() {
+      const cfg = jget(K.CFG, DEFAULT_FB);
+      openDlg('⚙️ Firebase Config', `
+        <label for="cfgTxt">Firebase Config (รองรับ JS Object ดิบ และ JSON)</label>
+        <textarea id="cfgTxt" rows="7">${esc('const firebaseConfig = ' + JSON.stringify(cfg, null, 2) + ';')}</textarea>
+        <div class="btn-row">
+          <button class="btn" data-act="fbReset">Reset Default</button>
+          <button class="btn pr" data-act="fbSave">Save Config</button>
+        </div>
+      `);
+    },
+
+    async fbSave() {
+      try {
+        const parsed = parseFbConfig($('#cfgTxt').value);
+        localStorage.setItem(K.CFG, JSON.stringify(parsed));
+        await teardownFb();
+        $('#dlg').close();
+        toast(`บันทึก Config (${parsed.projectId}) แล้ว`, 'success');
+        if (syncId) subscribe();
+      } catch (e) {
+        toast('Config ไม่ถูกต้อง: ' + e.message, 'error');
+      }
+    },
+
+    async fbReset() {
+      localStorage.removeItem(K.CFG);
+      await teardownFb();
+      $('#dlg').close();
+      toast('คืนค่าโปรเจกต์เริ่มต้น gta-vi-mission-list แล้ว', 'success');
+      if (syncId) subscribe();
+    }
+  };
+
+  /* ---------- Firebase Sync (Dynamic lazy import — offline-safe) ---------- */
+  const RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /${COLL}/{syncId} {
+      allow read, write: if true;
+    }
+  }
+}`;
+
+  let fb = null, fbAppInst = null, fbDeleteApp = null, unsub = null;
+  let syncId = localStorage.getItem(K.SYNC) || '', firstSync = true, pushTimer = 0;
+
+  async function teardownFb() {
+    if (unsub) { unsub(); unsub = null; }
+    if (fbAppInst && fbDeleteApp) {
+      try { await fbDeleteApp(fbAppInst); } catch {}
+    }
+    fbAppInst = null;
+    fb = null;
+  }
+
+  function setSync(state, detail = '') {
+    const map = {
+      local: ['', 'Sync ID'],
+      ok: ['ok', syncId || 'Synced'],
+      busy: ['busy', 'Syncing...'],
+      err: ['err', 'Sync Error']
+    };
+    const [cls, txt] = map[state] || map.local;
+    $('#dot').className = cls;
+    $('#syncTxt').textContent = txt;
+    $('#syncTxt').title = detail;
+  }
+
+  async function fbReady() {
+    if (fb) return;
+    const cfg = jget(K.CFG, DEFAULT_FB);
+    const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+    const [a, f] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js')]);
+    fbDeleteApp = a.deleteApp;
+    fbAppInst = a.initializeApp(cfg, 'gta6-app-' + Date.now());
+    fb = { ...f, db: f.getFirestore(fbAppInst) };
+  }
+
+  function syncDlg() {
+    openDlg('🔗 Cloud Sync (Sync ID)', (syncId
+      ? `<p style="margin:0">Connected to: <b style="color:var(--pk)">${esc(syncId)}</b></p>
+         <div class="btn-row">
+           <button class="btn sk" data-act="copyId">📋 Copy ID</button>
+           <button class="btn dg" data-act="unsync">Disconnect</button>
+         </div>`
+      : `<label for="sid">ตั้งหรือกรอก Sync ID (4–32 ตัว แนะนำให้สุ่มให้ยาวเพื่อความปลอดภัย)</label>
+         <input id="sid" maxlength="32" autocapitalize="characters" spellcheck="false" placeholder="เช่น SHARPSENJU หรือกด Generate" />
+         <button class="btn" data-act="rand">🎲 Generate ID</button>
+         <div class="btn-row">
+           <button class="btn pr" data-act="syncGo" data-m="new">✨ Create New</button>
+           <button class="btn sk" data-act="syncGo" data-m="join">📲 Join Existing</button>
+         </div>`
+    ) + `<details><summary style="font-size:12px;color:var(--mut);cursor:pointer">🛡️ Firestore Security Rules</summary><pre style="margin-top:8px">${esc(RULES)}</pre></details>`);
+  }
+
+  async function subscribe() {
+    if (!syncId) return;
+    setSync('busy');
+    firstSync = true;
+    try {
+      await fbReady();
+      if (unsub) unsub();
+      unsub = fb.onSnapshot(fb.doc(fb.db, COLL, syncId), snap => {
+        if (snap.metadata.hasPendingWrites) return;
+        if (!snap.exists()) { firstSync = false; push(); return; }
+        const d = snap.data();
+        const cm = validIds(d.completedIds);
+        const co = validIds(d.ownedCollections);
+        if (firstSync) {
+          firstSync = false;
+          const mergedM = new Set([...done, ...cm]);
+          const mergedC = new Set([...owned, ...co]);
+          const needsUp = mergedM.size !== cm.length || mergedC.size !== co.length;
+          done = mergedM;
+          owned = mergedC;
+          save();
+          renderAll();
+          if (needsUp) push();
+        } else {
+          done = new Set(cm);
+          owned = new Set(co);
+          save();
+          renderAll();
+        }
+        setSync('ok');
+      }, err => setSync('err', err.code || err.message));
+    } catch (err) {
+      setSync('err', err.message);
+    }
+  }
+
+  function push() {
+    if (!syncId || !fb) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async () => {
+      try {
+        setSync('busy');
+        await fb.setDoc(fb.doc(fb.db, COLL, syncId), {
+          syncId,
+          ownerDeviceToken: deviceToken(),
+          completedIds: [...done],
+          ownedCollections: [...owned],
+          updatedAt: fb.serverTimestamp()
+        }, { merge: true });
+        setSync('ok');
+      } catch (err) {
+        setSync('err', err.code || err.message);
+      }
+    }, 350);
+  }
+
+  function deviceToken() {
+    let t = localStorage.getItem(K.DEV);
+    if (!t) {
+      t = 'DEV-' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2, 12).toUpperCase());
+      localStorage.setItem(K.DEV, t);
+    }
+    return t;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(K.DONE, JSON.stringify([...done]));
+      localStorage.setItem(K.OWN, JSON.stringify([...owned]));
+    } catch {
+      toast('บันทึกในเครื่องไม่ได้ (พื้นที่เต็มหรือโหมดส่วนตัว)', 'error');
+    }
+  }
+
+  function persist() { save(); push(); }
+
+  /* ---------- Boot ---------- */
+  renderAll();
+  if (syncId) subscribe(); else setSync('local');
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  </script>
+</body>
+</html>
