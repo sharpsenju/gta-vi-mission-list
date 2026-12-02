@@ -340,7 +340,7 @@
     .ch-pin {
       position: sticky;
       top: var(--top);
-      z-index: 20;
+      z-index: 22;
       padding: 11px 14px;
       border-radius: 15px 15px 0 0;
       border-left: 4px solid var(--c);
@@ -388,7 +388,10 @@
       text-align: left;
       font-size: 13px;
     }
-    .mission-table th {
+    .mission-table thead th {
+      position: sticky;
+      top: calc(var(--top) + var(--pin-h, 46px));
+      z-index: 18;
       background: #11182b;
       color: #94a3b8;
       font-size: 11px;
@@ -398,6 +401,7 @@
       padding: 10px 10px;
       border-bottom: 1px solid var(--line-strong);
       border-right: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 -1px 0 var(--line-strong), 0 4px 10px rgba(0, 0, 0, 0.32);
     }
     .mission-table td {
       padding: 10px 10px;
@@ -473,6 +477,7 @@
     .tg-rd { background: rgba(244, 63, 94, 0.22); border-color: rgba(251, 113, 133, 0.5); color: #fda4af; }
     .tg-sk { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
     .tg-gr { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .tg-vi { background: rgba(167, 139, 250, 0.18); border-color: rgba(167, 139, 250, 0.48); color: #ddd6fe; }
 
     /* Mobile Mission Cards */
     .mob-cards { display: grid; }
@@ -724,12 +729,14 @@
           <button class="chip" data-f="type" data-v="MAIN">🎬 Main</button>
           <button class="chip" data-f="type" data-v="SIDE">🎭 Side</button>
           <button class="chip" data-f="excl" data-t="1">🚨 Missable</button>
+          <button class="chip" data-f="call" data-t="1">📞 Phone / Wait</button>
           <button class="chip" data-f="hide" data-t="1">👁️ Hide Done</button>
         </div>
         <div class="legend" aria-label="Row color legend">
           <span class="legend-item"><i class="sw sw-rd"></i> <b>PONR</b> จุดไม่ย้อนกลับของบท</span>
           <span class="legend-item"><i class="sw sw-am"></i> <b>Caution / Missable</b> จุดระวัง-พลาดได้</span>
           <span class="legend-item"><i class="sw sw-gr"></i> <b>Unlock / Heist</b> ปลดล็อกระบบหรือปล้นใหญ่</span>
+          <span class="legend-item"><i class="tg tg-vi">📞 Phone / Wait</i> รอสายหรือทำผ่านมือถือ (ไม่ขึ้นจุดบนแผนที่)</span>
         </div>
       </div>
 
@@ -810,7 +817,7 @@
     "map": "(Auto-start)",
     "char": "Lucia",
     "giver": "Hamlet Correctional",
-    "note": "บทนำ (Prologue)",
+    "note": "บทนำในเรือนจำ Hamlet Correctional — บังคับ Lucia เรียนรู้พื้นฐานการควบคุมก่อนตัดเข้าสู่เนื้อเรื่องหลัก",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -824,7 +831,7 @@
     "map": "(Auto-start)",
     "char": "Jason",
     "giver": "Brian Heder",
-    "note": "ต่อจาก Prologue ทันที",
+    "note": "เริ่มต่อจาก Prologue ทันที — บังคับ Jason ออกไปจัดการงานให้ Brian Heder ในเขต Leonida Keys",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -838,7 +845,7 @@
     "map": "Pick Up Another Gun",
     "char": "Jason",
     "giver": "Brian (Chuck's Tackle & Shot)",
-    "note": "ซื้อปืนยาว",
+    "note": "ไปร้านปืน Chuck's Tackle & Shot (Key Lento) เพื่อซื้อปืนยาวตามคำสั่ง Brian",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -852,7 +859,7 @@
     "map": "Collect Brian's Rent",
     "char": "Jason",
     "giver": "Brian (Moonstone Boutique)",
-    "note": "เก็บค่าเช่าให้ Brian",
+    "note": "ไปร้าน Moonstone Boutique เพื่อเก็บค่าเช่าให้ Brian (เป็น 1 ใน 4 งานบังคับก่อนปลดล็อก Pipework)",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -866,7 +873,7 @@
     "map": "Fix Your Car",
     "char": "Jason",
     "giver": "Joey (Joey's Mod Shop)",
-    "note": "ซ่อมและทำสีรถ Ganado",
+    "note": "นำรถคู่ใจ Ganado ไปซ่อมและทำสีที่อู่ Joey's Mod Shop (Key Lento)",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -880,7 +887,7 @@
     "map": "Go See Cal",
     "char": "Jason",
     "giver": "Cal (ลานยึดรถ)",
-    "note": "ชื่อป้ายไม่ตรงกับคนสั่งงาน (Brian สั่ง)",
+    "note": "ไปพบ Cal ที่ลานยึดรถ (ป้ายแผนที่ขึ้น Go See Cal แม้ Brian เป็นคนสั่งงาน)",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -894,7 +901,7 @@
     "map": "Meet Brian / Collect Mandy's Rent",
     "char": "Jason",
     "giver": "Brian / Mandy",
-    "note": "ต้องทำ 4 ภารกิจก่อนหน้าครบก่อน (ปลดล็อกเควสต์ Shirley)",
+    "note": "ต้องทำ 4 งานก่อนหน้า (Gear Up, Lab Fees, Just a Scratch, Unwanted Attention) ครบก่อน — จบแล้วปลดล็อกเควสต์เพื่อนบ้าน Shirley",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -922,7 +929,7 @@
     "map": "Work for Kenton",
     "char": "Jason",
     "giver": "Kenton (Key Lento)",
-    "note": "เปิดระบบดำน้ำหาสมบัติ",
+    "note": "พบ Kenton นักล่าสมบัติที่ Key Lento เพื่อปลดล็อกระบบดำน้ำและจุดหาสมบัติใต้น้ำ",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -936,7 +943,7 @@
     "map": "Meet Cal",
     "char": "Jason",
     "giver": "Cal",
-    "note": "เตรียมบ้านรอรับ Lucia",
+    "note": "พบ Cal เพื่อจัดเตรียมบ้านของ Jason ให้พร้อมก่อนไปรับ Lucia ออกจากคุก",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -950,7 +957,7 @@
     "map": "Pick Up Lucia",
     "char": "Jason",
     "giver": "Lucia (Hamlet Correctional)",
-    "note": "ระวัง: ภารกิจเสริมช่วงเตรียมรับ Lucia (เช่น Flowers/Groceries/Necklace) จะหายไปเมื่อเริ่มอันนี้",
+    "note": "ไปรับ Lucia ที่เรือนจำ Hamlet Correctional — ระวัง: เควสต์เตรียมรับ Lucia (Groceries, Flowers, Necklace, The Chop) จะหายไปทันทีเมื่อเริ่มอันนี้",
     "status": "warn",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -975,12 +982,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Buck Me",
-    "map": "Set Up Bank Account",
+    "map": "Set Up Bank Account (มือถือ)",
     "char": "Jason",
     "giver": "Lucia",
-    "note": "เปิดระบบบัญชี BuckMe",
+    "note": "รับสายจาก Lucia แล้วเปิดบัญชีธนาคาร BuckMe เพื่อปลดล็อกระบบฝาก-โอนเงินในเกม",
     "status": "normal",
-    "chFull": "Chapter 1: Just Like Paradise"
+    "chFull": "Chapter 1: Just Like Paradise",
+    "trigger": "CALL"
   },
   {
     "num": "14",
@@ -992,7 +1000,7 @@
     "map": "Meet Brian",
     "char": "Jason",
     "giver": "Brian (Brian's Marina)",
-    "note": "ขับเครื่องบินน้ำส่งของ",
+    "note": "ไปท่าเรือ Brian's Marina แล้วขับเครื่องบินน้ำส่งของตามจุดหมายให้ Brian",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1003,12 +1011,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Deposit Cash Into BuckMe",
-    "map": "Deposit Cash Into BuckMe",
+    "map": "(No Map Marker — แอป BuckMe)",
     "char": "Jason",
     "giver": "ระบบการเงิน / BuckMe",
-    "note": "นำเงินสดเข้าบัญชีธนาคาร BuckMe",
+    "note": "ทำผ่านระบบธนาคาร BuckMe: นำเงินสดที่มีฝากเข้าบัญชีธนาคาร",
     "status": "normal",
-    "chFull": "Chapter 1: Just Like Paradise"
+    "chFull": "Chapter 1: Just Like Paradise",
+    "trigger": "CALL"
   },
   {
     "num": "16",
@@ -1017,12 +1026,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Save for the Future",
-    "map": "Save for the Future",
+    "map": "(No Map Marker — เป้าหมายสะสมเงิน)",
     "char": "Jason",
     "giver": "Jason / Lucia",
-    "note": "ภารกิจเก็บออมเงินช่วงต้น Ch.1",
+    "note": "เป้าหมายสะสมเงินออมช่วงต้น Ch.1 (ทำควบคู่กับภารกิจอื่นได้)",
     "status": "normal",
-    "chFull": "Chapter 1: Just Like Paradise"
+    "chFull": "Chapter 1: Just Like Paradise",
+    "trigger": "CALL"
   },
   {
     "num": "17",
@@ -1062,7 +1072,7 @@
     "map": "(Auto-start)",
     "char": "Jason",
     "giver": "Lucia (บ้าน Jason)",
-    "note": "ต่อจาก Clear Skies ทันที",
+    "note": "เริ่มต่อจาก Clear Skies ทันที — กลับไปคุยกับ Lucia ที่บ้านของ Jason",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1146,7 +1156,7 @@
     "map": "(Auto-start)",
     "char": "Lucia",
     "giver": "หนีตำรวจกลับบ้าน",
-    "note": "ต่อจาก Tourist Trap ทันที",
+    "note": "เริ่มต่อจาก Tourist Trap ทันที — บังคับ Lucia หนีตำรวจกลับบ้าน (ถูกล็อกต่อเนื่องจาก PONR)",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1160,7 +1170,7 @@
     "map": "(Auto-start)",
     "char": "Lucia",
     "giver": "Vice City Hospital",
-    "note": "ต่อจาก Home Sweet Home ทันที และจบ Chapter 1",
+    "note": "เริ่มต่อจาก Home Sweet Home ทันที — ฉากโรงพยาบาล Vice City Hospital และจบ Chapter 1",
     "status": "normal",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1174,7 +1184,7 @@
     "map": "Cal Hampton (Side)",
     "char": "Jason",
     "giver": "Cal Hampton",
-    "note": "พนันตกปลากับ Cal (stoplight parrotfish > 2 lbs) — ควรทำใน Ch.1",
+    "note": "Trigger: พบ Cal Hampton ใน Ch.1 · สิ่งที่ต้องทำ: พนันตกปลา (stoplight parrotfish > 2 lbs) — ควรทำก่อนจบ Ch.1",
     "status": "warn",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1188,7 +1198,7 @@
     "map": "Balcony Meditation (บ้าน Jason)",
     "char": "Jason & Lucia",
     "giver": "Lucia Caminos",
-    "note": "นั่งสมาธิกับ Lucia ที่ระเบียงบ้าน Jason — พลาดได้หากผ่าน Ch.1",
+    "note": "Trigger: ที่ระเบียงบ้าน Jason ช่วง Ch.1 · สิ่งที่ต้องทำ: นั่งสมาธิร่วมกับ Lucia — พลาดได้หากผ่าน Ch.1",
     "status": "warn",
     "chFull": "Chapter 1: Just Like Paradise"
   },
@@ -1202,9 +1212,10 @@
     "map": "Meet Cal at Rusty Anchor",
     "char": "Jason",
     "giver": "Cal Hampton",
-    "note": "โผล่หลัง Swamped เมื่อ Cal ส่งข้อความชวนดื่มที่ Rusty Anchor — พลาดได้หากเริ่ม Tourist Trap",
+    "note": "Trigger: รอ Cal ส่งข้อความ/โทรชวนหลังจบ Swamped แล้วไปที่บาร์ Rusty Anchor · สิ่งที่ต้องทำ: ดื่มสังสรรค์กับ Cal — พลาดได้หากเริ่ม Tourist Trap",
     "status": "warn",
-    "chFull": "Chapter 1: Just Like Paradise"
+    "chFull": "Chapter 1: Just Like Paradise",
+    "trigger": "CALL"
   },
   {
     "num": "27",
@@ -1216,7 +1227,7 @@
     "map": "(Auto-start)",
     "char": "Lucia",
     "giver": "Starlet Motel",
-    "note": "เปิด Chapter 2 ตรวจของในกระเป๋า",
+    "note": "เปิดบท Ch.2 อัตโนมัติที่ห้องพัก Starlet Motel — บังคับ Lucia ตรวจดูของในกระเป๋าที่หนีมาได้",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1230,7 +1241,7 @@
     "map": "Move the Ambulance",
     "char": "Lucia",
     "giver": "รถพยาบาลที่ขโมยมา",
-    "note": "นำรถพยาบาลไปทิ้งเก็บกวาดหลักฐาน",
+    "note": "นำรถพยาบาลที่ขโมยมาไปทิ้งทำลายหลักฐานเพื่อไม่ให้ตำรวจตามรอยถึงโมเทล",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1244,7 +1255,7 @@
     "map": "Play Nurse",
     "char": "Lucia",
     "giver": "Jason (Starlet Motel)",
-    "note": "ภารกิจต่อเนื่อง ต้องแวะกลับมาเช็กอาการ Jason เรื่อยๆ",
+    "note": "ภารกิจต่อเนื่องในห้องพัก Starlet Motel — ต้องคอยแวะกลับมาเช็กอาการและดูแล Jason เป็นระยะ",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1258,7 +1269,7 @@
     "map": "See Linda, The Manager",
     "char": "Lucia",
     "giver": "Linda (เคาน์เตอร์ Starlet Motel)",
-    "note": "จ่ายค่าห้องพัก",
+    "note": "เดินไปที่เคาน์เตอร์หน้า Starlet Motel เพื่อคุยและจ่ายค่าห้องพักให้ Linda ผู้จัดการโมเทล",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1272,7 +1283,7 @@
     "map": "Buy Supplies",
     "char": "Lucia",
     "giver": "ร้านสะดวกซื้อ Alpha ใกล้โมเทล",
-    "note": "ซื้อของใช้ดูแล Jason",
+    "note": "ไปร้านสะดวกซื้อ Alpha ใกล้ Starlet Motel เพื่อซื้อของใช้จำเป็นมาดูแล Jason",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1286,7 +1297,7 @@
     "map": "Find Painkillers",
     "char": "Lucia",
     "giver": "เพื่อนใหม่ระหว่างหายาแก้ปวด",
-    "note": "หาแหล่งยาแก้ปวดให้ Jason",
+    "note": "ออกไปหายาแก้ปวดให้ Jason ใน Port Gellhorn — จบภารกิจนี้จะเข้าสู่ช่วงรอสาย Painkiller Supplier",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1300,7 +1311,7 @@
     "map": "Take A Vehicle to Moses",
     "char": "Lucia",
     "giver": "Moses (อู่รถ Port Gellhorn)",
-    "note": "ปลดล็อกระบบขโมยรถขายให้ Moses",
+    "note": "ขโมยรถไปส่งให้ Moses ที่อู่ Port Gellhorn — ปลดล็อกระบบขโมยรถส่งอู่หาเงิน",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1314,7 +1325,7 @@
     "map": "New Look",
     "char": "Lucia",
     "giver": "Port Gellhorn",
-    "note": "เปลี่ยนลุค/แต่งตัวช่วง Chapter 2",
+    "note": "เลือกซื้อ/เปลี่ยนชุดแต่งตัวใหม่ให้ Lucia ในย่าน Port Gellhorn (ใช้เดินเวลาช่วงรอ Dunk โทรหาได้)",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1328,7 +1339,7 @@
     "map": "How Do I Look?",
     "char": "Lucia",
     "giver": "Starlet Motel",
-    "note": "ต่อจาก New Look",
+    "note": "กลับไปเช็กชุด/เปลี่ยนลุคที่ห้องพัก Starlet Motel หลังทำ New Look (ใช้เดินเวลาช่วงรอ Dunk โทรหาได้)",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1339,10 +1350,26 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Painkiller Supplier",
-    "map": "Find Painkillers",
+    "map": "(No Map Marker — รอ Dunk โทรหา)",
     "char": "Lucia",
     "giver": "Port Gellhorn",
-    "note": "ตามหาแหล่งยาแก้ปวดให้ Jason",
+    "note": "ไม่มีจุดบนแผนที่: หลังจบ Girls' Trip ให้เล่นภารกิจอื่นใน Ch.2 ต่อ (เช่น Moses, New Look, How Do I Look?, Ambulance Chaser) สัก 2–3 วันในเกมเพื่อรอ Dunk โทรหารอบแรก (เช็กสถานะได้ที่ Map > Story)",
+    "status": "normal",
+    "chFull": "Chapter 2: Paradise Lost",
+    "trigger": "CALL"
+  },
+  {
+    "num": "36b",
+    "id": "c2_07e",
+    "ch": "Ch.2",
+    "mType": "MAIN",
+    "window": "ANYTIME",
+    "trigger": "CALL",
+    "story": "Dunk Will Be in Touch",
+    "map": "(No Map Marker — รอ Dunk โทรรอบ 2)",
+    "char": "Lucia",
+    "giver": "Dunk (โทรศัพท์)",
+    "note": "ไม่มีจุดบนแผนที่: หลังรับสายแรกใน Painkiller Supplier ชื่อภารกิจในเมนู Map > Story จะเปลี่ยนเป็น \"Dunk Will Be in Touch\" ให้เล่นภารกิจอื่นใน Ch.2 รอจน Dunk โทรหารอบที่ 2 เพื่อปลดล็อก Slam Dunk",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1356,7 +1383,7 @@
     "map": "Steal the Crawler for Moses",
     "char": "Lucia",
     "giver": "Moses",
-    "note": "ขโมยรถตามใบสั่ง",
+    "note": "รับใบสั่งจาก Moses ไปขโมยรถรุ่น Crawler มาส่งที่อู่ Port Gellhorn",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1367,10 +1394,10 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Behind on Payments",
-    "map": "Behind on Payments",
+    "map": "(Starlet Motel / Linda)",
     "char": "Lucia",
     "giver": "Linda / Starlet Motel",
-    "note": "จัดการเรื่องค่าเช่าค้างชำระ",
+    "note": "กลับไปจัดการเรื่องค่าเช่าห้องพักที่ค้างชำระกับ Linda ที่ Starlet Motel",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1384,7 +1411,7 @@
     "map": "Find Painkillers",
     "char": "Lucia",
     "giver": "Dunk",
-    "note": "ร่วมมือกับ Dunk",
+    "note": "ปลดล็อกหลังรับสายรอบที่ 2 จาก Dunk (จบ Dunk Will Be in Touch) — ไปพบ Dunk เพื่อร่วมมือหายาแก้ปวด",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1398,7 +1425,7 @@
     "map": "Check on Jason",
     "char": "Jason & Lucia",
     "giver": "Jason (ที่โมเทล)",
-    "note": "ออกไปกินวาฟเฟิลด้วยกัน",
+    "note": "แวะเช็กอาการ Jason ที่โมเทล แล้วออกไปกินวาฟเฟิลด้วยกัน (ภารกิจคู่)",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1412,7 +1439,7 @@
     "map": "(Auto-start)",
     "char": "Jason & Lucia",
     "giver": "ครัวของ Starlet Motel",
-    "note": "ปลดล็อกการสลับตัวละคร Jason/Lucia อิสระ (กดขวา D-Pad ค้าง)",
+    "note": "เริ่มต่อจาก Breakfast Run อัตโนมัติที่ครัวโมเทล — ปลดล็อกการสลับตัวละคร Jason/Lucia อิสระ (กดขวา D-Pad ค้าง)",
     "status": "unlock",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1423,12 +1450,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Prepare for Vice City",
-    "map": "Prepare for Vice City",
+    "map": "(No Map Marker — เก็บเงิน $15,000)",
     "char": "Jason & Lucia",
     "giver": "Starlet Motel",
-    "note": "เตรียมเงินและแผนเดินทางสู่ Vice City",
+    "note": "เป้าหมายเตรียมตัวเข้า Vice City: หาเงินให้ครบ $15,000 (จากการขโมยรถให้ Moses หรือกิจกรรมเสริม) เพื่อปลดล็อก Checking Out",
     "status": "normal",
-    "chFull": "Chapter 2: Paradise Lost"
+    "chFull": "Chapter 2: Paradise Lost",
+    "trigger": "CALL"
   },
   {
     "num": "43",
@@ -1440,7 +1468,7 @@
     "map": "(จุดนัดพบ)",
     "char": "Jason & Lucia",
     "giver": "คลับเปลื้องผ้า",
-    "note": "ภารกิจคู่",
+    "note": "ไปตามจุดนัดพบกับ Jason/Lucia เพื่อทำภารกิจคู่ที่คลับเปลื้องผ้า",
     "status": "normal",
     "chFull": "Chapter 2: Paradise Lost"
   },
@@ -1468,7 +1496,7 @@
     "map": "(เริ่มต่อจาก Ch.2)",
     "char": "Jason & Lucia",
     "giver": "Dre'Quan Priest",
-    "note": "เดินทางเข้าสู่ Vice City",
+    "note": "เริ่มต่อจาก Ch.2 — เดินทางเข้าสู่เมือง Vice City และเริ่มต้นสายงานกับ Dre'Quan Priest",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1482,7 +1510,7 @@
     "map": "Go See Dre'Quan",
     "char": "Jason",
     "giver": "Dre'Quan Priest",
-    "note": "ส่งของให้ Dre'Quan",
+    "note": "ไปพบ Dre'Quan Priest เพื่อรับงานส่งของใน Vice City",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1524,7 +1552,7 @@
     "map": "Catch Up With Mia",
     "char": "Lucia",
     "giver": "Mia Caminos (Peacock Bay)",
-    "note": "ภารกิจฝั่งครอบครัว Lucia",
+    "note": "บังคับ Lucia ไปพบแม่ (Mia Caminos) ที่ Peacock Bay เพื่อเปิดสายภารกิจฝั่งครอบครัว",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1538,7 +1566,7 @@
     "map": "Meet Mia",
     "char": "Lucia",
     "giver": "Mia Caminos",
-    "note": "ต่อจาก Mami Knows Best",
+    "note": "ไปพบ Mia Caminos อีกรอบเพื่อทำภารกิจสายอสังหาริมทรัพย์ฝั่งครอบครัว Lucia",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1552,7 +1580,7 @@
     "map": "Speak with Tyrone",
     "char": "Jason",
     "giver": "Tyrone (อพาร์ตเมนต์ Tyrone)",
-    "note": "รับงานจากลูกน้อง Boobie",
+    "note": "ไปที่อพาร์ตเมนต์ของ Tyrone เพื่อรับงานแรกจากลูกน้องของ Boobie Ike",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1566,7 +1594,7 @@
     "map": "(จุดนัดพบ Tyrone)",
     "char": "Jason",
     "giver": "Tyrone",
-    "note": "ค้นหาตัว Charles",
+    "note": "ไปตามจุดนัดพบกับ Tyrone เพื่อออกตามหาตัว Charles",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1577,12 +1605,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Send Money to Lorena",
-    "map": "Send Money to Lorena",
+    "map": "(No Map Marker — แอป BuckMe)",
     "char": "Lucia",
     "giver": "Lorena / แอป BuckMe",
-    "note": "โอนเงินให้ Lorena",
+    "note": "เปิดมือถือเข้าแอป BuckMe เพื่อโอนเงินให้ Lorena",
     "status": "normal",
-    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+    "chFull": "Chapter 3: Tits, Ass, Drug Money",
+    "trigger": "CALL"
   },
   {
     "num": "54",
@@ -1608,7 +1637,7 @@
     "map": "Steal the Car for Raul",
     "char": "Lucia",
     "giver": "Raul Bautista (Port VC)",
-    "note": "ขโมยรถให้ Raul",
+    "note": "ไปท่าเรือ Port VC เพื่อขโมยรถตามใบสั่งของ Raul Bautista",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1619,12 +1648,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Send More Money to Lorena",
-    "map": "Send More Money to Lorena",
+    "map": "(No Map Marker — แอป BuckMe)",
     "char": "Lucia",
     "giver": "Lorena / แอป BuckMe",
-    "note": "โอนเงินให้ Lorena รอบสอง",
+    "note": "เปิดมือถือเข้าแอป BuckMe เพื่อโอนเงินให้ Lorena รอบที่สอง",
     "status": "normal",
-    "chFull": "Chapter 3: Tits, Ass, Drug Money"
+    "chFull": "Chapter 3: Tits, Ass, Drug Money",
+    "trigger": "CALL"
   },
   {
     "num": "57",
@@ -1636,7 +1666,7 @@
     "map": "Watch the Real Dimez",
     "char": "Jason & Lucia",
     "giver": "Dre'Quan (Jack of Hearts)",
-    "note": "ดูโชว์ของวง Real Dimez",
+    "note": "ไปคลับ Jack of Hearts เพื่อดูโชว์ของวง Real Dimez ตามนัดของ Dre'Quan",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1706,7 +1736,7 @@
     "map": "Meet Raul's Crew",
     "char": "Jason & Lucia",
     "giver": "Raul (ฐานทัพ Raul)",
-    "note": "ปลดล็อก Dye Pack Jammer",
+    "note": "กดกริ่งหน้าฐานทัพ Raul ใกล้ร้านแต่งรถ เพื่อพบทีมงานและปลดล็อก Dye Pack Jammer",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1790,7 +1820,7 @@
     "map": "Meet Dre'Quan",
     "char": "Jason",
     "giver": "Dre'Quan Priest",
-    "note": "ช่วยงาน Dre'Quan",
+    "note": "ไปพบ Dre'Quan Priest เพื่อช่วยจัดการงานของค่ายเพลง",
     "status": "normal",
     "chFull": "Chapter 3: Tits, Ass, Drug Money"
   },
@@ -1902,7 +1932,7 @@
     "map": "(เปิดบท Ch.4)",
     "char": "Jason & Lucia",
     "giver": "Valentina (Y Hotel)",
-    "note": "ย้ายเข้าโรงแรม Y Hotel",
+    "note": "เปิดบท Ch.4 — ย้ายเข้าพักที่โรงแรมหรู Y Hotel ย่าน Ocean Beach ตามการแนะนำของ Valentina",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -1944,7 +1974,7 @@
     "map": "Speak to Santino",
     "char": "Jason & Lucia",
     "giver": "Santino (ล็อบบี้ Y Hotel)",
-    "note": "ได้เลือกรถหรูฟรี 2 คัน",
+    "note": "คุยกับ Santino ที่ล็อบบี้โรงแรม Y Hotel เพื่อเลือกรับรถหรูฟรี 2 คัน",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -1958,7 +1988,7 @@
     "map": "Meet Abe Gonzalez",
     "char": "Jason & Lucia",
     "giver": "Abraham Gonzalez",
-    "note": "พบทนายความ Abe Gonzalez",
+    "note": "ไปพบทนายความ Abraham 'Abe' Gonzalez เพื่อคุยเรื่องคดีความและค่าทนาย",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -1986,7 +2016,7 @@
     "map": "(สนามบิน / คฤหาสน์ Andrés)",
     "char": "Jason & Lucia",
     "giver": "Valentina / Andrés de Leon",
-    "note": "ทำงานบอดี้การ์ด",
+    "note": "รับงานคุ้มกันเป็นบอดี้การ์ดให้ Andrés de Leon (เริ่มที่สนามบิน / คฤหาสน์ Andrés)",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2011,12 +2041,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Pay Abe's Fee (Ch.4)",
-    "map": "Pay Abe's Fee (BuckMe)",
+    "map": "(No Map Marker — แอป BuckMe)",
     "char": "Jason & Lucia",
     "giver": "แอป BuckMe ($75,000)",
-    "note": "โอนเงินค่าทนายรอบแรก $75,000 ผ่าน BuckMe",
+    "note": "เปิดมือถือเข้าแอป BuckMe โอนเงินค่าทนายรอบแรก $75,000 ให้ Abe Gonzalez",
     "status": "normal",
-    "chFull": "Chapter 4: Vice City, Baby"
+    "chFull": "Chapter 4: Vice City, Baby",
+    "trigger": "CALL"
   },
   {
     "num": "85",
@@ -2028,7 +2059,7 @@
     "map": "Meet Dre'Quan",
     "char": "Jason & Lucia",
     "giver": "Dre'Quan Priest",
-    "note": "ช่วยโปรโมตวง Real Dimez",
+    "note": "ไปพบ Dre'Quan เพื่อช่วยถ่ายโปรโมตให้วง Real Dimez",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2056,7 +2087,7 @@
     "map": "Work Out",
     "char": "Lucia",
     "giver": "Kordell (Ajax Gym)",
-    "note": "สายภารกิจ Ajax Gym ต่อจาก Making Gainz",
+    "note": "ไปที่ Ajax Gym (ชั้น Trauma Floor) พบ Kordell เพื่อทำภารกิจตีสนิทแก๊งนักกล้ามต่อจาก Making Gainz",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2081,12 +2112,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Call Nate",
-    "map": "Call Nate",
+    "map": "(No Map Marker — โทรหา Nate)",
     "char": "Jason & Lucia",
     "giver": "โทรศัพท์หา Nate",
-    "note": "ติดต่อ Nate เพื่อเปิดภารกิจต่อ",
+    "note": "เปิดมือถือโทรหา Nate เพื่อเริ่มสายภารกิจของ Nate",
     "status": "normal",
-    "chFull": "Chapter 4: Vice City, Baby"
+    "chFull": "Chapter 4: Vice City, Baby",
+    "trigger": "CALL"
   },
   {
     "num": "90",
@@ -2126,7 +2158,7 @@
     "map": "Deal With Raina",
     "char": "Jason & Lucia",
     "giver": "Andrea",
-    "note": "จัดการเรื่อง Raina",
+    "note": "เข้าห้องวางแผนของ Andrea เพื่อรับงานจัดการเรื่อง Raina",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2137,12 +2169,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Nate Will Be in Touch",
-    "map": "Nate Will Be in Touch",
+    "map": "(No Map Marker — รอ Nate โทรกลับ)",
     "char": "Jason & Lucia",
     "giver": "Nate",
-    "note": "รอการติดต่อกลับจาก Nate",
+    "note": "ไม่มีจุดบนแผนที่: เล่นภารกิจอื่นไปก่อนเพื่อรอ Nate ติดต่อกลับมา",
     "status": "normal",
-    "chFull": "Chapter 4: Vice City, Baby"
+    "chFull": "Chapter 4: Vice City, Baby",
+    "trigger": "CALL"
   },
   {
     "num": "94",
@@ -2154,7 +2187,7 @@
     "map": "Scope Out the Airport",
     "char": "Jason & Lucia",
     "giver": "Andrea (ประตูทิศเหนือสนามบิน)",
-    "note": "แฝงตัวสำรวจสนามบิน VCIA",
+    "note": "ไปพบ Andrea ที่ประตูทิศเหนือสนามบิน VCIA เพื่อแฝงตัวสำรวจพื้นที่เตรียมปล้น",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2168,7 +2201,7 @@
     "map": "(คฤหาสน์ Andrés)",
     "char": "Jason & Lucia",
     "giver": "Andrés de Leon",
-    "note": "งานคุ้มกันรอบสอง",
+    "note": "กลับไปคฤหาสน์ Andrés de Leon เพื่อทำหน้าที่คุ้มกันรอบสอง",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2196,7 +2229,7 @@
     "map": "Meet Dre'Quan",
     "char": "Jason & Lucia",
     "giver": "Dre'Quan (Jack of Hearts)",
-    "note": "บุกคฤหาสน์ Dante",
+    "note": "ไปพบ Dre'Quan ที่คลับ Jack of Hearts เพื่อวางแผนและบุกคฤหาสน์ Dante",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2224,7 +2257,7 @@
     "map": "(ตึก Megamundo)",
     "char": "Jason & Lucia",
     "giver": "Kordell / ตระกูล Navarro",
-    "note": "ช่วยตัวประกัน Rafa",
+    "note": "บุกตึก Megamundo ร่วมกับ Kordell เพื่อช่วยเหลือตัวประกัน Rafa",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2238,7 +2271,7 @@
     "map": "(คลับ VYB)",
     "char": "Jason & Lucia",
     "giver": "Dre'Quan",
-    "note": "งานเปิดตัววง Real Dimez",
+    "note": "ไปคลับ VYB เพื่อร่วมงานเปิดตัววง Real Dimez กับ Dre'Quan",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2347,12 +2380,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Call Valentina Back",
-    "map": "Call Valentina Back",
+    "map": "(No Map Marker — โทรหา Valentina)",
     "char": "Jason & Lucia",
     "giver": "Valentina",
-    "note": "โทรกลับหา Valentina ก่อนจุดตัด Ch.4",
+    "note": "เปิดมือถือโทรกลับหา Valentina เพื่อเดินเนื้อเรื่องก่อนจุดตัด Sunset",
     "status": "normal",
-    "chFull": "Chapter 4: Vice City, Baby"
+    "chFull": "Chapter 4: Vice City, Baby",
+    "trigger": "CALL"
   },
   {
     "num": "109",
@@ -2378,7 +2412,7 @@
     "map": "(Auto-start)",
     "char": "Jason & Lucia",
     "giver": "หนีตำรวจและไปเอาของคืน",
-    "note": "จบ Chapter 4",
+    "note": "เริ่มต่อจาก Sunset ทันที — หนีการไล่ล่าของตำรวจและไปเอาของคืน จบ Chapter 4",
     "status": "normal",
     "chFull": "Chapter 4: Vice City, Baby"
   },
@@ -2392,7 +2426,7 @@
     "map": "Meet Giorgio",
     "char": "Jason & Lucia",
     "giver": "Giorgio Gallo (Tequesta Retreat)",
-    "note": "ขโมยเฮลิคอปเตอร์ทหาร",
+    "note": "ไปพบ Giorgio Gallo ที่เพนต์เฮาส์ Tequesta Retreat เพื่อรับงานขโมยเฮลิคอปเตอร์ทหาร",
     "status": "normal",
     "chFull": "Chapter 5: Top of the World, Ma"
   },
@@ -2406,7 +2440,7 @@
     "map": "(Auto-start ในเพนต์เฮาส์)",
     "char": "Jason & Lucia",
     "giver": "Giorgio Gallo (โซนสปา)",
-    "note": "รับงานทำลายเรือขนส่งของ",
+    "note": "เริ่มต่ออัตโนมัติที่โซนสปาในเพนต์เฮาส์ — รับงานทำลายเรือขนส่งสินค้าจาก Giorgio",
     "status": "normal",
     "chFull": "Chapter 5: Top of the World, Ma"
   },
@@ -2448,7 +2482,7 @@
     "map": "(Auto-start ที่เพนต์เฮาส์)",
     "char": "Jason & Lucia",
     "giver": "Vinny",
-    "note": "บุกถล่มเรือขนส่งสินค้า",
+    "note": "เริ่มต่ออัตโนมัติที่เพนต์เฮาส์หลังทำ VC Baby & Doggie Bag ครบ — บุกถล่มเรือขนส่งสินค้ากับ Vinny",
     "status": "normal",
     "chFull": "Chapter 5: Top of the World, Ma"
   },
@@ -2462,7 +2496,7 @@
     "map": "Negotiate a Deal with Abe",
     "char": "Jason & Lucia",
     "giver": "Abe Gonzalez (สนง.กฎหมาย Lucretia)",
-    "note": "เจรจาเรื่องคดีความ",
+    "note": "ไปสำนักงานกฎหมาย Lucretia เพื่อเจรจาปิดคดีกับ Abe Gonzalez",
     "status": "normal",
     "chFull": "Chapter 5: Top of the World, Ma"
   },
@@ -2487,12 +2521,13 @@
     "mType": "MAIN",
     "window": "ANYTIME",
     "story": "Pay Abe's Fee",
-    "map": "(โอนเงินผ่านมือถือ)",
+    "map": "(No Map Marker — แอป BuckMe)",
     "char": "Jason & Lucia",
     "giver": "แอป BuckMe ($150,000)",
-    "note": "โอนเงิน $150,000 ผ่าน BuckMe",
+    "note": "เปิดมือถือโอนเงิน $150,000 ผ่านแอป BuckMe ให้ Abe (โอนปุ๊บผ่านทันที)",
     "status": "normal",
-    "chFull": "Chapter 5: Top of the World, Ma"
+    "chFull": "Chapter 5: Top of the World, Ma",
+    "trigger": "CALL"
   },
   {
     "num": "119",
@@ -2518,7 +2553,7 @@
     "map": "(Auto-start)",
     "char": "Jason & Lucia",
     "giver": "บทสรุปสุดท้าย",
-    "note": "จบเนื้อเรื่องหลัก",
+    "note": "เริ่มต่อจาก Protective Custody ทันที — บทสรุปสุดท้ายของเนื้อเรื่องหลัก",
     "status": "normal",
     "chFull": "Chapter 5: Top of the World, Ma"
   },
@@ -2532,7 +2567,7 @@
     "map": "Shirley (Key Lento)",
     "char": "Jason",
     "giver": "Shirley (บ้านข้าง Jason)",
-    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap: ซื้อเหล้ารัมที่ Three Sheets Liquor ให้เพื่อนบ้าน Shirley",
+    "note": "Trigger: ปลดล็อกหลังจบ Pipework ที่บ้านข้าง Jason (Key Lento) · ทำอะไร: ซื้อเหล้ารัมที่ร้าน Three Sheets Liquor มาให้ Shirley (เฉพาะ Ch.1 ก่อน Tourist Trap)",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2546,7 +2581,7 @@
     "map": "Shirley (Key Lento)",
     "char": "Jason",
     "giver": "Shirley (ต่อจาก Get Shirley's Rum)",
-    "note": "เฉพาะ Ch.1 ก่อน Tourist Trap: ขโมยสกู๊ตเตอร์ของ Peggy มาจอดในบ้าน Shirley",
+    "note": "Trigger: คุยกับ Shirley ต่อจาก Get Shirley's Rum · ทำอะไร: ขโมยสกู๊ตเตอร์ของ Peggy มาจอดในบ้าน Shirley (เฉพาะ Ch.1 ก่อน Tourist Trap)",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2560,7 +2595,7 @@
     "map": "Pick Up Groceries",
     "char": "Jason",
     "giver": "Ch.1 (เตรียมรับ Lucia)",
-    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อของกินเตรียมรับ Lucia ออกจากคุก",
+    "note": "Trigger: ช่วงเตรียมรับ Lucia ใน Ch.1 (ก่อน Coming Home) · ทำอะไร: แวะซื้อของกินเตรียมไว้ที่บ้านให้ Lucia",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2574,7 +2609,7 @@
     "map": "Buy Flowers",
     "char": "Jason",
     "giver": "Ch.1 (เตรียมรับ Lucia)",
-    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อดอกไม้ต้อนรับ Lucia",
+    "note": "Trigger: ช่วงเตรียมรับ Lucia ใน Ch.1 (ก่อน Coming Home) · ทำอะไร: แวะซื้อดอกไม้ต้อนรับ Lucia ออกจากคุก",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2588,7 +2623,7 @@
     "map": "Buy Lucia a Necklace",
     "char": "Jason",
     "giver": "Ch.1 (เตรียมรับ Lucia)",
-    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ซื้อสร้อยคอให้ Lucia",
+    "note": "Trigger: ช่วงเตรียมรับ Lucia ใน Ch.1 (ก่อน Coming Home) · ทำอะไร: ซื้อสร้อยคอเป็นของขวัญให้ Lucia",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2602,7 +2637,7 @@
     "map": "Get The Chop",
     "char": "Jason",
     "giver": "Ch.1 (เตรียมรับ Lucia)",
-    "note": "เฉพาะ Ch.1 ก่อน Coming Home: ไปตัดผมเตรียมรับ Lucia",
+    "note": "Trigger: ช่วงเตรียมรับ Lucia ใน Ch.1 (ก่อน Coming Home) · ทำอะไร: พา Jason ไปตัดผมเตรียมรับ Lucia",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2616,7 +2651,7 @@
     "map": "Get Lucia's Clothes",
     "char": "Jason",
     "giver": "Ch.1 (เตรียมรับ Lucia)",
-    "note": "เฉพาะ Ch.1: เตรียมเสื้อผ้าให้ Lucia",
+    "note": "Trigger: ช่วงเตรียมรับ Lucia ใน Ch.1 · ทำอะไร: จัดเตรียมเสื้อผ้าไว้ให้ Lucia ที่บ้าน",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2658,7 +2693,7 @@
     "map": "Kirk (Grassrivers / Rusty Anchor)",
     "char": "Jason & Lucia",
     "giver": "Kirk (Strangers & Freaks)",
-    "note": "ตามล่า Skunk Ape (Mr. Mangrove) เริ่มได้จากใบปลิวที่ Rusty Anchor หรือรถ Kirk ใน Grassrivers",
+    "note": "Trigger: อ่านใบปลิวที่ร้าน Rusty Anchor หรือเข้าไปหารถของ Kirk ในเขต Grassrivers · ทำอะไร: เริ่มสายเควสต์ Strangers & Freaks ตามล่า Skunk Ape (Mr. Mangrove)",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2672,7 +2707,7 @@
     "map": "Kirk (Grassrivers)",
     "char": "Jason & Lucia",
     "giver": "Kirk (Strangers & Freaks)",
-    "note": "ค้นหาหุ่นฟางบนต้นไม้ 3 จุดในเขต Grassrivers",
+    "note": "Trigger: ต่อจาก Search for the Skunk Ape ในเขต Grassrivers · ทำอะไร: ค้นหาและสำรวจหุ่นฟางบนต้นไม้ 3 จุดในบึง Grassrivers",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2686,7 +2721,7 @@
     "map": "Kirk (Cottonmouth Lake)",
     "char": "Jason & Lucia",
     "giver": "Kirk (Strangers & Freaks)",
-    "note": "บทสรุปสายเควสต์ Skunk Ape (ปลดล็อกตั้งแต่ Ch.2 มีทางเลือกรับ $10,000)",
+    "note": "Trigger: ปลดล็อกตั้งแต่ Ch.2 หลังเก็บเบาะแสครบ ไปพบ Kirk ที่ Cottonmouth Lake · ทำอะไร: ปิดสายเควสต์ตามหา Mr. Mangrove (มีทางเลือกรับรางวัล $10,000)",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2700,7 +2735,7 @@
     "map": "Pick Up a Gun",
     "char": "Jason & Lucia",
     "giver": "ร้านปืน / Leonida",
-    "note": "ภารกิจเสริมสายอาวุธ",
+    "note": "Trigger: เควสต์เสริมทางเลือก (Optional) ช่วงต้น Ch.2 · ทำอะไร: แวะซื้อ/หาปืนเพิ่มเติมที่ร้านปืน (ไม่บังคับทำเพื่อเดินเรื่องหลัก)",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2714,7 +2749,7 @@
     "map": "Kyle McKittrick (North Kelly County)",
     "char": "Jason & Lucia",
     "giver": "Kyle McKittrick (Strangers & Freaks)",
-    "note": "เยี่ยมฟาร์มสตรอว์เบอร์รีของ Kyle ทางใต้ของ Mount Kalaga",
+    "note": "Trigger: เดินทางไปฟาร์มสตรอว์เบอร์รีใน North Kelly County (ทางใต้ของ Mount Kalaga) · ทำอะไร: พบ Kyle McKittrick เพื่อเปิดสายเควสต์ Strangers & Freaks",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2728,7 +2763,7 @@
     "map": "Kyle McKittrick",
     "char": "Jason & Lucia",
     "giver": "Kyle McKittrick (Strangers & Freaks)",
-    "note": "หาสารเคมีให้ฟาร์มของ Kyle",
+    "note": "Trigger: ต่อจาก Check Out McKittrick Farm · ทำอะไร: ออกตามหาและขนสารเคมีกลับมาส่งให้ฟาร์มของ Kyle",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2742,7 +2777,7 @@
     "map": "Billy (Thrillbilly Mud Club)",
     "char": "Jason & Lucia",
     "giver": "Billy (Northern Kelly County)",
-    "note": "ระวัง: ช่วง Ch.2–Ch.3 มีช่วงเวลาที่เควสต์ Thrillbillies ถูกปิดชั่วคราว/พลาดได้",
+    "note": "Trigger: ไปที่ Thrillbilly Mud Club (Northern Kelly County) พบ Billy · ระวัง: ช่วง Ch.2–Ch.3 มีจังหวะที่เควสต์ถูกปิดชั่วคราว/พลาดได้ ควรรีบทำเมื่อเห็นไอคอน",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2826,7 +2861,7 @@
     "map": "Street Race (Vice City)",
     "char": "Jason & Lucia",
     "giver": "Street Racing (ปลดล็อก Yago)",
-    "note": "ลงแข่ง Street Race ครั้งแรกใน Vice City เพื่อปลดล็อกสายเควสต์ Yago",
+    "note": "Trigger: ขับรถเข้าจุดแข่ง Street Race ใน Vice City · ทำอะไร: ลงแข่ง Street Race ครั้งแรกเพื่อปลดล็อกสายเควสต์ของ Yago",
     "status": "unlock",
     "chFull": "Side Missions & Strangers"
   },
@@ -2882,7 +2917,7 @@
     "map": "Yasmani (ใกล้ Jack of Hearts)",
     "char": "Jason",
     "giver": "Yasmani",
-    "note": "งานปล้น/ขโมยเครื่องประดับให้ Yasmani (ปลดล็อกหลัง Boobie Time)",
+    "note": "Trigger: ปลดล็อกหลังจบ Boobie Time (Ch.3) ไปหา Yasmani ใกล้คลับ Jack of Hearts · ทำอะไร: รับงานปล้น/ขโมยเครื่องประดับส่ง Yasmani",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2896,7 +2931,7 @@
     "map": "Yago (Vice City)",
     "char": "Jason & Lucia",
     "giver": "Yago (Strangers & Freaks)",
-    "note": "ระวังพลาดได้ใน Ch.3: แข่งรถและโค้ชให้ Yago (สายเควสต์ได้รถฟรี)",
+    "note": "Trigger: หลังลง Street Race ไปหา Yago ใน Vice City (สังเกตไอคอนนาฬิกาทราย) · ทำอะไร: แข่งรถและช่วยโค้ช Yago (ระวังพลาดได้ใน Ch.3 · จบสายได้รถฟรี)",
     "status": "warn",
     "chFull": "Side Missions & Strangers"
   },
@@ -2924,7 +2959,7 @@
     "map": "Back Up Yago",
     "char": "Jason & Lucia",
     "giver": "Yago (Strangers & Freaks)",
-    "note": "ช่วยหนุนหลัง Yago ในสายเควสต์แข่งรถ",
+    "note": "Trigger: ต่อจาก Race Against Yago · ทำอะไร: ไปช่วยหนุนหลัง Yago ในการแข่งรถ",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2952,7 +2987,7 @@
     "map": "Heathcliff Heights Hotel",
     "char": "Jason & Lucia",
     "giver": "Eddie Acosta (เจอที่บาร์สระ Y Hotel)",
-    "note": "ไปงานปาร์ตี้ของ Eddie Acosta ที่ Heathcliff Heights (Strangers & Freaks)",
+    "note": "Trigger: คุยกับ Eddie Acosta ที่บาร์ริมสระ Y Hotel ช่วง Pool Day (Ch.4) · ทำอะไร: ไปร่วมงานปาร์ตี้ที่ Heathcliff Heights Hotel",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -2963,12 +2998,13 @@
     "mType": "SIDE",
     "window": "ANYTIME",
     "story": "This Is a Free Call From…",
-    "map": "Phone Call Event",
+    "map": "(No Map Marker — รับสายปริศนา)",
     "char": "Jason & Lucia",
     "giver": "โทรศัพท์ปริศนา",
-    "note": "ภารกิจเสริมจากสายโทรศัพท์",
+    "note": "Trigger: รับสายโทรศัพท์ปริศนาที่โทรเข้ามาขณะสำรวจโลกเปิด · ทำอะไร: ทำตามเบาะแสจากสายโทรศัพท์",
     "status": "normal",
-    "chFull": "Side Missions & Strangers"
+    "chFull": "Side Missions & Strangers",
+    "trigger": "CALL"
   },
   {
     "num": "153",
@@ -2994,7 +3030,7 @@
     "map": "Moses (Port Gellhorn)",
     "char": "Lucia",
     "giver": "Moses",
-    "note": "ขโมยรถส่งให้ Moses ตามใบสั่ง (ปลดล็อกหลังภารกิจ Moses ใน Ch.2)",
+    "note": "Trigger: ปลดล็อกหลังจบภารกิจ Moses (Ch.2) ที่อู่ Port Gellhorn · ทำอะไร: ขโมยรถตามใบสั่งมาส่ง Moses เพื่อรับเงินและปลดล็อกรถรางวัล",
     "status": "unlock",
     "chFull": "Side Missions & Strangers"
   },
@@ -3008,7 +3044,7 @@
     "map": "Moses (Port Gellhorn)",
     "char": "Lucia",
     "giver": "Moses",
-    "note": "รับของรางวัลจาก Moses หลังส่งรถครบตามกำหนด",
+    "note": "Trigger: ส่งรถให้ Moses ครบตามจำนวนที่กำหนดแล้วกลับไปที่อู่ Port Gellhorn · ทำอะไร: รับรถรางวัลพิเศษจาก Moses",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3022,7 +3058,7 @@
     "map": "Bret Vogel (Killtelligence HQ)",
     "char": "Jason & Lucia",
     "giver": "Bret Vogel (Lummox County)",
-    "note": "เปิดระบบล่าสัตว์เต็มรูปแบบ (ทางตะวันตกของ Lake Tallaloko)",
+    "note": "Trigger: ไปที่ Killtelligence HQ (Lummox County ทางตะวันตกของ Lake Tallaloko) พบ Bret Vogel · ทำอะไร: เปิดระบบล่าสัตว์เต็มรูปแบบและ Hunting Decks 15 ชุด",
     "status": "unlock",
     "chFull": "Side Missions & Strangers"
   },
@@ -3064,7 +3100,7 @@
     "map": "Andy (Bellville, South Leonard County)",
     "char": "Lucia",
     "giver": "Andy (Strangers & Freaks)",
-    "note": "สายเควสต์ Cellerica ของ Lucia (เริ่มใน Ch.3 หลังซื้อบ้านที่ Bellville)",
+    "note": "Trigger: บังคับ Lucia ใน Ch.3 หลังซื้อบ้านที่ Bellville (South Leonard County) ไปพบ Andy · ทำอะไร: เริ่มสายเควสต์ธุรกิจ Cellerica",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3078,7 +3114,7 @@
     "map": "Cellerica (Bellville)",
     "char": "Lucia",
     "giver": "Andy / Cellerica",
-    "note": "จ่ายค่าสมาชิกในสายเควสต์ Cellerica",
+    "note": "Trigger: ต่อจาก Climbing the Cellerichain ที่ Bellville · ทำอะไร: จ่ายค่าสมาชิกในสายเควสต์ Cellerica",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3134,7 +3170,7 @@
     "map": "Yasmani (Vice City)",
     "char": "Jason",
     "giver": "Yasmani",
-    "note": "งานปล้นตู้ ATM ให้ Yasmani",
+    "note": "Trigger: ปลดล็อกหลังจบ Boobie Time (Ch.3) ไปหา Yasmani · ทำอะไร: รับงานงัด/ปล้นตู้ ATM ใน Vice City",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3148,7 +3184,7 @@
     "map": "Yasmani (Vice City)",
     "char": "Jason",
     "giver": "Yasmani",
-    "note": "งานปล้นร้านสินเชื่อ Payday Loans ให้ Yasmani",
+    "note": "Trigger: ปลดล็อกหลังจบ Boobie Time (Ch.3) ไปหา Yasmani · ทำอะไร: รับงานปล้นร้านสินเชื่อ Payday Loans",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3176,7 +3212,7 @@
     "map": "Randy (Ocean Beach)",
     "char": "Jason & Lucia",
     "giver": "Randy",
-    "note": "ลิสต์ขโมยรถหรูส่งให้ Randy",
+    "note": "Trigger: ต่อจากสายงาน Randy ย่าน Ocean Beach · ทำอะไร: ขโมยรถหรูตาม Wish List ส่ง Randy เพื่อปลดล็อก Pegassi Valiant Tempesta",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3218,7 +3254,7 @@
     "map": "Dunk",
     "char": "Jason & Lucia",
     "giver": "Dunk",
-    "note": "เบาะแสจุดปล้นจาก Dunk",
+    "note": "Trigger: รับเบาะแสจาก Dunk หลังรู้จักกันใน Ch.2 · ทำอะไร: ไปปล้นเป้าหมายตามเบาะแสที่ Dunk ให้มา",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3232,7 +3268,7 @@
     "map": "Pilot Pete (Airfields)",
     "char": "Jason & Lucia",
     "giver": "Pilot Pete (Strangers & Freaks)",
-    "note": "สายเควสต์ส่งของทางอากาศของ Pilot Pete",
+    "note": "Trigger: พบ Pilot Pete ที่สนามบินในเขต Leonida · ทำอะไร: เริ่มสายเควสต์ Strangers & Freaks ส่งของทางอากาศตอนที่ 1",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3246,7 +3282,7 @@
     "map": "Pilot Pete (Airfields)",
     "char": "Jason & Lucia",
     "giver": "Pilot Pete (Strangers & Freaks)",
-    "note": "สายเควสต์ Pilot Pete ตอนที่ 2",
+    "note": "Trigger: ต่อจาก The Last Mile: Passing the Torch · ทำอะไร: ทำภารกิจบินส่งของร่วมกับ Pilot Pete ตอนที่ 2",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3260,7 +3296,7 @@
     "map": "Southpoint Airfield",
     "char": "Jason & Lucia",
     "giver": "Pilot Pete",
-    "note": "งานส่งของทางอากาศที่สนามบิน Southpoint Airfield",
+    "note": "Trigger: รับงานส่งของทางอากาศจาก Pilot Pete · ทำอะไร: ขับเครื่องบินส่งสินค้าที่สนามบิน Southpoint Airfield",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -3274,7 +3310,7 @@
     "map": "Avery Allen & Co.",
     "char": "Jason & Lucia",
     "giver": "Pilot Pete",
-    "note": "งานส่งของทางอากาศที่ Avery Allen & Co.",
+    "note": "Trigger: รับงานส่งของทางอากาศจาก Pilot Pete · ทำอะไร: ขับเครื่องบินส่งสินค้าที่ Avery Allen & Co.",
     "status": "normal",
     "chFull": "Side Missions & Strangers"
   },
@@ -4059,7 +4095,7 @@
 
   const st = {
     tab: 'missions',
-    q: '', ch: 'ALL', type: 'ALL', excl: false, hide: false, char: 'ALL',
+    q: '', ch: 'ALL', type: 'ALL', excl: false, call: false, hide: false, char: 'ALL',
     cq: '', cCh: 'ALL', cCat: 'ALL', cMiss: false, cExcl: false,
     mv: jget(K.MV, '')
   };
@@ -4083,11 +4119,24 @@
   }
   $('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
 
-  function syncTopHeight() {
-    const h = $('#topBar')?.offsetHeight || 58;
-    document.documentElement.style.setProperty('--top', h + 'px');
+  let stickyRaf = 0;
+  function syncStickyOffsets() {
+    const topH = $('#topBar')?.offsetHeight || 58;
+    document.documentElement.style.setProperty('--top', topH + 'px');
+    $$('.ch-group').forEach(grp => {
+      const pin = $('.ch-pin', grp);
+      if (pin && pin.offsetHeight > 0) {
+        // Subtract 1px to prevent subpixel hairline gaps between pinned chapter bar and sticky thead
+        grp.style.setProperty('--pin-h', Math.max(0, pin.offsetHeight - 1) + 'px');
+      }
+    });
   }
-  addEventListener('resize', syncTopHeight);
+  const scheduleStickySync = () => {
+    cancelAnimationFrame(stickyRaf);
+    stickyRaf = requestAnimationFrame(syncStickyOffsets);
+  };
+  addEventListener('resize', scheduleStickySync);
+  if (document.fonts?.ready) document.fonts.ready.then(scheduleStickySync);
 
   /* ---------- Renderers ---------- */
   const groupByChapter = list => {
@@ -4131,8 +4180,9 @@
     const winTag = m.window === 'EXCLUSIVE'
       ? '<i class="tg tg-rd">🚨 Missable</i> '
       : '<i class="tg tg-sk">Anytime</i> ';
+    const callTag = m.trigger === 'CALL' ? '<i class="tg tg-vi">📞 Phone / Wait</i> ' : '';
     const statusTag = STATUS_TAG[m.status] || '';
-    return `${winTag}${statusTag}<span>${esc(m.note)}</span>`;
+    return `${winTag}${callTag}${statusTag}<span>${esc(m.note)}</span>`;
   }
 
   function renderMissionDesktopRow(m) {
@@ -4182,6 +4232,7 @@
       (st.ch === 'ALL' || m.ch === st.ch) &&
       (st.type === 'ALL' || (m.mType || 'MAIN') === st.type) &&
       (!st.excl || m.window === 'EXCLUSIVE') &&
+      (!st.call || m.trigger === 'CALL') &&
       (!st.hide || !done.has(m.id)) &&
       (st.char === 'ALL' || String(m.char).includes(st.char)) &&
       (!q || [m.num || '', m.chFull, m.story, m.map, m.char, m.giver, m.note].join(' ').toLowerCase().includes(q))
@@ -4313,7 +4364,6 @@
   }
 
   function renderAll() {
-    syncTopHeight();
     $$('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)));
     ['missions', 'collection', 'map'].forEach(t => { $('#p-' + t).hidden = t !== st.tab; });
     renderProgress();
@@ -4322,6 +4372,7 @@
       const f = b.dataset.f;
       b.setAttribute('aria-pressed', String(b.dataset.t ? !!st[f] : st[f] === b.dataset.v));
     });
+    scheduleStickySync();
   }
 
   /* ---------- Event Delegation (XSS-safe, zero inline handlers) ---------- */
@@ -4534,6 +4585,7 @@
         const cleanM = x => x && /^[\w-]{1,40}$/.test(x.id) && CHAPTER_META[x.ch] ? {
           num: x.num ? String(x.num).slice(0, 8) : '', id: x.id, ch: x.ch, chFull: CHAPTER_META[x.ch].title,
           mType: x.mType === 'SIDE' ? 'SIDE' : 'MAIN',
+          trigger: x.trigger === 'CALL' ? 'CALL' : '',
           window: x.window === 'EXCLUSIVE' ? 'EXCLUSIVE' : 'ANYTIME',
           story: String(x.story || '').slice(0, 90),
           map: String(x.map || '').slice(0, 90),
@@ -4624,7 +4676,7 @@
         clone.style.cssText = 'position:fixed;left:-9999px;top:0;width:1240px;background:#0b0e17;padding:16px;';
         $$('.table-wrap', clone).forEach(el => { el.style.display = 'block'; });
         $$('.mob-cards', clone).forEach(el => { el.style.display = 'none'; });
-        $$('.ch-pin', clone).forEach(el => { el.style.position = 'static'; });
+        $$('.ch-pin, .mission-table thead th', clone).forEach(el => { el.style.position = 'static'; });
         $$('.col-grid', clone).forEach(el => { el.style.gridTemplateColumns = 'repeat(3, 1fr)'; });
         document.body.append(clone);
         try {

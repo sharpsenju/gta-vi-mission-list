@@ -1,4 +1,4 @@
-const CACHE_NAME = "gta6_tracker_v10";
+const CACHE_NAME = "gta6_tracker_v11";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
