@@ -1175,49 +1175,6 @@
     "chFull": "Chapter 1: Just Like Paradise"
   },
   {
-    "num": "154",
-    "id": "c1_s154",
-    "ch": "Ch.1",
-    "mType": "SIDE",
-    "window": "EXCLUSIVE",
-    "story": "Catch a Bigger Fish",
-    "map": "Cal Hampton (Side)",
-    "char": "Jason",
-    "giver": "Cal Hampton",
-    "note": "Trigger: พบ Cal Hampton ใน Ch.1 · สิ่งที่ต้องทำ: พนันตกปลา (stoplight parrotfish > 2 lbs) — ควรทำก่อนจบ Ch.1",
-    "status": "warn",
-    "chFull": "Chapter 1: Just Like Paradise"
-  },
-  {
-    "num": "155",
-    "id": "c1_s155",
-    "ch": "Ch.1",
-    "mType": "SIDE",
-    "window": "EXCLUSIVE",
-    "story": "Meditate with Lucia",
-    "map": "Balcony Meditation (บ้าน Jason)",
-    "char": "Jason & Lucia",
-    "giver": "Lucia Caminos",
-    "note": "Trigger: ที่ระเบียงบ้าน Jason ช่วง Ch.1 · สิ่งที่ต้องทำ: นั่งสมาธิร่วมกับ Lucia — พลาดได้หากผ่าน Ch.1",
-    "status": "warn",
-    "chFull": "Chapter 1: Just Like Paradise"
-  },
-  {
-    "num": "156",
-    "id": "c1_s156",
-    "ch": "Ch.1",
-    "mType": "SIDE",
-    "window": "EXCLUSIVE",
-    "story": "Ring the Bell!",
-    "map": "Meet Cal at Rusty Anchor",
-    "char": "Jason",
-    "giver": "Cal Hampton",
-    "note": "Trigger: รอ Cal ส่งข้อความ/โทรชวนหลังจบ Swamped แล้วไปที่บาร์ Rusty Anchor · สิ่งที่ต้องทำ: ดื่มสังสรรค์กับ Cal — พลาดได้หากเริ่ม Tourist Trap",
-    "status": "warn",
-    "chFull": "Chapter 1: Just Like Paradise",
-    "trigger": "CALL"
-  },
-  {
     "num": "27",
     "id": "c2_01",
     "ch": "Ch.2",
@@ -3021,6 +2978,49 @@
     "chFull": "Side Missions & Strangers"
   },
   {
+    "num": "154",
+    "id": "c1_s154",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Catch a Bigger Fish",
+    "map": "Cal Hampton (Side)",
+    "char": "Jason",
+    "giver": "Cal Hampton",
+    "note": "Trigger: พบ Cal Hampton ใน Ch.1 · สิ่งที่ต้องทำ: พนันตกปลา (stoplight parrotfish > 2 lbs) — ควรทำก่อนจบ Ch.1",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "155",
+    "id": "c1_s155",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Meditate with Lucia",
+    "map": "Balcony Meditation (บ้าน Jason)",
+    "char": "Jason & Lucia",
+    "giver": "Lucia Caminos",
+    "note": "Trigger: ที่ระเบียงบ้าน Jason ช่วง Ch.1 · สิ่งที่ต้องทำ: นั่งสมาธิร่วมกับ Lucia — พลาดได้หากผ่าน Ch.1",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers"
+  },
+  {
+    "num": "156",
+    "id": "c1_s156",
+    "ch": "Side",
+    "mType": "SIDE",
+    "window": "EXCLUSIVE",
+    "story": "Ring the Bell!",
+    "map": "Meet Cal at Rusty Anchor",
+    "char": "Jason",
+    "giver": "Cal Hampton",
+    "note": "Trigger: รอ Cal ส่งข้อความ/โทรชวนหลังจบ Swamped แล้วไปที่บาร์ Rusty Anchor · สิ่งที่ต้องทำ: ดื่มสังสรรค์กับ Cal — พลาดได้หากเริ่ม Tourist Trap",
+    "status": "warn",
+    "chFull": "Side Missions & Strangers",
+    "trigger": "CALL"
+  },
+  {
     "num": "157",
     "id": "s_157",
     "ch": "Side",
@@ -4185,19 +4185,21 @@
     return `${winTag}${callTag}${statusTag}<span>${esc(m.note)}</span>`;
   }
 
+  const missionTypeTag = m => m.mType === 'SIDE'
+    ? '<i class="tg tg-am">Side</i>'
+    : '<i class="tg tg-pk">Main</i>';
+  const missionNumHTML = m => m.num
+    ? `<span style="font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-right:5px">#${esc(m.num)}</span>`
+    : '';
+  const isAutoMapLabel = m => String(m.map || '').startsWith('(');
+
   function renderMissionDesktopRow(m) {
     const on = done.has(m.id);
-    const cls = missionRowClasses(m);
-    const typeTag = m.mType === 'SIDE'
-      ? '<i class="tg tg-am">Side</i>'
-      : '<i class="tg tg-pk">Main</i>';
-    const isAutoMap = String(m.map || '').startsWith('(');
-
-    return `<tr class="${cls}">
+    return `<tr class="${missionRowClasses(m)}">
       <td style="text-align:center"><input class="chk" type="checkbox" data-k="m" data-id="${esc(m.id)}" ${on ? 'checked' : ''} aria-label="${esc(m.story)}" /></td>
-      <td>${typeTag}</td>
-      <td>${m.num ? `<span style="font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-right:5px">#${esc(m.num)}</span>` : ""}<span class="story-name">${esc(m.story)}</span></td>
-      <td><span class="map-label ${isAutoMap ? 'auto' : ''}">${esc(m.map)}</span></td>
+      <td>${missionTypeTag(m)}</td>
+      <td>${missionNumHTML(m)}<span class="story-name">${esc(m.story)}</span></td>
+      <td><span class="map-label ${isAutoMapLabel(m) ? 'auto' : ''}">${esc(m.map)}</span></td>
       <td><i class="tg tg-sk">${esc(m.char)}</i></td>
       <td style="color:#cbd5e1;font-size:12.5px">${esc(m.giver)}</td>
       <td style="font-size:12.5px;line-height:1.5">${missionNoteHTML(m)}</td>
@@ -4206,20 +4208,14 @@
 
   function renderMissionMobileCard(m) {
     const on = done.has(m.id);
-    const cls = missionRowClasses(m, 'm-card');
-    const typeTag = m.mType === 'SIDE'
-      ? '<i class="tg tg-am">Side</i>'
-      : '<i class="tg tg-pk">Main</i>';
-    const isAutoMap = String(m.map || '').startsWith('(');
-
-    return `<label class="${cls}">
+    return `<label class="${missionRowClasses(m, 'm-card')}">
       <input class="chk" type="checkbox" data-k="m" data-id="${esc(m.id)}" ${on ? 'checked' : ''} />
       <span class="m-card-body">
         <span style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-          <span class="story-name">${m.num ? `<span style="font-family:ui-monospace,monospace;font-size:11px;color:#64748b;margin-right:4px">#${esc(m.num)}</span>` : ""}${esc(m.story)}</span>
-          <span style="display:inline-flex;gap:4px;flex-wrap:wrap">${typeTag}<i class="tg tg-sk">${esc(m.char)}</i></span>
+          <span class="story-name">${missionNumHTML(m)}${esc(m.story)}</span>
+          <span style="display:inline-flex;gap:4px;flex-wrap:wrap">${missionTypeTag(m)}<i class="tg tg-sk">${esc(m.char)}</i></span>
         </span>
-        <span style="font-size:12.5px;color:#94a3b8">🗺️ <span class="map-label ${isAutoMap ? 'auto' : ''}">${esc(m.map)}</span> · 👤 ${esc(m.giver)}</span>
+        <span style="font-size:12.5px;color:#94a3b8">🗺️ <span class="map-label ${isAutoMapLabel(m) ? 'auto' : ''}">${esc(m.map)}</span> · 👤 ${esc(m.giver)}</span>
         <span style="font-size:12.5px;line-height:1.45">${missionNoteHTML(m)}</span>
       </span>
     </label>`;
@@ -4427,13 +4423,23 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1200);
   };
 
-  const loadScript = src => new Promise((ok, no) => {
-    const s = document.createElement('script');
-    s.src = src;
-    s.onload = ok;
-    s.onerror = () => no(new Error('โหลดไลบรารีไม่สำเร็จ'));
-    document.head.append(s);
-  });
+  const _scriptLoads = new Map();
+  const loadScript = src => {
+    if (_scriptLoads.has(src)) return _scriptLoads.get(src);
+    const p = new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = ok;
+      s.onerror = () => {
+        _scriptLoads.delete(src);
+        s.remove();
+        no(new Error('โหลดไลบรารีไม่สำเร็จ'));
+      };
+      document.head.append(s);
+    });
+    _scriptLoads.set(src, p);
+    return p;
+  };
 
   const setMv = v => {
     st.mv = v;
@@ -4489,6 +4495,7 @@
         <p style="margin:0"><i class="tg tg-rd">PONR</i> <b>แถบสีแดง (Point of No Return):</b> จุดตัดของบทหรือจุดจบเกม เริ่มแล้วจะล็อกเนื้อเรื่องยาวหรือเสียพื้นที่/ของบางอย่างถาวร (เช่น <em>Tourist Trap</em>, <em>Checking Out</em>, <em>Sunset</em>, <em>Protective Custody</em>)</p>
         <p style="margin:0"><i class="tg tg-am">⚠️ Caution</i> <b>แถบสีเหลืองอำพัน/น้ำตาล:</b> จุดระวังพิเศษหรือภารกิจที่พลาดได้หากเดินเรื่องเลยจุดตัด (เช่น <em>Coming Home</em>, <em>Clear Skies</em>, <em>Donnie's Lost Drugs</em>)</p>
         <p style="margin:0"><i class="tg tg-gr">🔓 Unlock</i> <b>แถบสีเขียว:</b> ภารกิจปลดล็อกระบบสำคัญหรือภารกิจปล้นใหญ่ (เช่น <em>Coffee Break</em> ปลดล็อกการสลับตัวละคร, <em>The Cartel Heist</em>, <em>VCIA Takedown</em>)</p>
+        <p style="margin:0"><i class="tg tg-vi">📞 Phone / Wait</i> <b>ภารกิจรอสาย / มือถือ:</b> ไม่มีจุดบนแผนที่โดยตรง ต้องรอตัวละครโทรหาหรือทำผ่านแอปในมือถือ (เช่น <em>Painkiller Supplier</em>, <em>Dunk Will Be in Touch</em>)</p>
         <p style="margin:0"><i class="tg tg-sk">Anytime</i> ย้อนกลับมาเก็บหรือทำต่อได้ภายหลัง</p>
         <p class="hint" style="margin:0">⚠️ สามารถเพิ่มหรือปรับปรุงข้อมูลได้ตลอดผ่านปุ่ม <b>🔄 Data / Export</b></p>
       `);
@@ -4636,6 +4643,7 @@
           'Status': done.has(m.id) ? 'Done' : 'Pending',
           'Chapter': m.chFull,
           'Type': m.mType === 'SIDE' ? 'Side' : 'Main',
+          'Trigger': m.trigger === 'CALL' ? 'Phone / Wait' : 'Map / Story',
           'Timing': m.window === 'EXCLUSIVE' ? 'Missable' : 'Anytime',
           'Story Title': m.story,
           'Map Label': m.map,
@@ -4643,7 +4651,7 @@
           'Giver / Target': m.giver,
           'Notes': m.note
         })));
-        wsM['!cols'] = [{ wch: 6 }, { wch: 10 }, { wch: 28 }, { wch: 10 }, { wch: 12 }, { wch: 26 }, { wch: 28 }, { wch: 15 }, { wch: 30 }, { wch: 44 }];
+        wsM['!cols'] = [{ wch: 6 }, { wch: 10 }, { wch: 28 }, { wch: 10 }, { wch: 14 }, { wch: 12 }, { wch: 26 }, { wch: 28 }, { wch: 15 }, { wch: 30 }, { wch: 44 }];
         XLSX.utils.book_append_sheet(wb, wsM, 'Missions');
 
         const wsC = XLSX.utils.json_to_sheet(cols().map(c => ({
